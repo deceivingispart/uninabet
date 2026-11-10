@@ -1,0 +1,207 @@
+:root {
+  --vermelho: #b3121f;
+  --vinho: #5a0910;
+  --ouro: #ffc83d;
+  --laranja: #ff7a1a;
+  --creme: #fff4dc;
+  --verde: #0f6b3a;
+  --altura-simbolo: 96px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--creme);
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(255, 200, 61, 0.22),
+      transparent 45%
+    ),
+    linear-gradient(180deg, var(--vermelho), var(--vinho) 70%);
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Lilita One", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* TOPO */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6vw;
+}
+
+.logo {
+  font-size: 1.8rem;
+  color: var(--ouro);
+  text-shadow: 0 3px 0 var(--vinho);
+}
+
+.fichas {
+  font-family: "Lilita One", Impact, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-size: 20px;
+  background-color: rgba(0, 0, 0, 0.439);
+  padding: 10px;
+  border: 3px solid var(--ouro);
+  border-radius: 30px;
+}
+
+
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 40px 6vw 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  color: var(--ouro);
+  text-shadow: 0 5px 0 var(--vinho);
+}
+
+.slot-machine {
+  background: linear-gradient(180deg, var(--verde), #07431f);
+  border: 8px solid var(--ouro);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow:
+    0 0 0 6px var(--vinho),
+    0 24px 50px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.visor {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.slot {
+  width: 30%;
+  height: var(--altura-simbolo);
+  overflow: hidden;
+  background: var(--creme);
+  border-radius: 14px;
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.emojis {
+  display: flex;
+  flex-direction: column;
+  animation: girar 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.slot:nth-child(2) .emojis {
+  animation-duration: 3s;
+}
+.slot:nth-child(3) .emojis {
+  animation-duration: 3.6s;
+}
+
+.emojis span {
+  height: var(--altura-simbolo);
+  display: grid;
+  place-items: center;
+  font-size: 3.4rem;
+  flex-shrink: 0;
+}
+
+/* Gira e para no último símbolo */
+@keyframes girar {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--altura-simbolo) * -3));
+  }
+}
+
+.reward {
+  margin-top: 18px;
+  font-size: 1.1rem;
+}
+
+.reward strong {
+  font-family: "Lilita One", Impact, sans-serif;
+  font-size: 1.6rem;
+  color: var(--ouro);
+}
+
+/* SEÇÕES */
+section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--ouro);
+  margin-bottom: 28px;
+  max-width: 1200px;
+}
+
+.games {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 6vw 60px;
+}
+
+/* JOGOS */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.28);
+  border: 3px solid var(--ouro);
+  border-radius: 22px;
+  padding: 28px 24px;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  background: rgba(255, 200, 61, 0.16);
+}
+
+.icone {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  color: var(--ouro);
+}
