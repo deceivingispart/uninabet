@@ -1,0 +1,11 @@
+Coloque aqui as imagens dos personagens (PNG recomendado, quadradas, ex.: 128x128).
+
+Nomes esperados pelo script.js:
+  personagem1.png
+  personagem2.png
+  personagem3.png
+  personagem4.png
+  triguinho.png   (opcional; sem ele o jogo usa o emoji de trigo)
+
+Para usar outros nomes ou mais personagens, edite a lista "imagens" no topo do script.js.
+Enquanto o arquivo não existir, o jogo mostra o monstro de pixel art padrão.
