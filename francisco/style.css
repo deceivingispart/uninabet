@@ -1,0 +1,246 @@
+/* =====================================================================
+   FLAPPY CRASH - ESTILOS
+   Para trocar as cores da página, edite apenas as variáveis abaixo.
+   (As cores desenhadas dentro do canvas ficam no objeto CORES do app.js.)
+   ===================================================================== */
+
+:root {
+  /* ---------- Fundos ---------- */
+  --cor-fundo-pagina: #020617;     /* fundo geral da página */
+  --cor-painel: #0f172a;           /* cartões do painel lateral */
+  --cor-caixa: #020617;            /* caixas internas (retorno, tecla, histórico) */
+  --cor-fundo-canvas: #0f172a;     /* cor atrás do canvas, antes de carregar */
+
+  /* ---------- Bordas ---------- */
+  --cor-borda: #1e293b;            /* borda dos cartões e do quadro do jogo */
+  --cor-borda-campo: #334155;      /* borda do campo de aposta */
+
+  /* ---------- Textos ---------- */
+  --cor-texto: #f1f5f9;            /* texto principal */
+  --cor-texto-suave: #94a3b8;      /* rótulos e textos secundários */
+  --cor-texto-apagado: #64748b;    /* textos discretos */
+
+  /* ---------- Destaques e resultados ---------- */
+  --cor-destaque: #34d399;         /* título, foco do campo, links de ação */
+  --cor-lucro: #34d399;            /* valores positivos */
+  --cor-prejuizo: #f87171;         /* valores negativos */
+
+  /* ---------- Botões pequenos e teclas ---------- */
+  --cor-botao-atalho: #1e293b;
+  --cor-botao-atalho-hover: #334155;
+  --cor-botao-atalho-texto: #cbd5e1;
+  --cor-tecla: #1e293b;            /* fundo das "teclas" (kbd) */
+  --cor-tecla-texto: #f1f5f9;
+  --cor-tecla-aguardando: #f59e0b; /* tecla piscando enquanto espera uma nova */
+  --cor-tecla-aguardando-texto: #451a03;
+
+  /* ---------- Botão "Iniciar Voo" ---------- */
+  --cor-iniciar-inicio: #10b981;
+  --cor-iniciar-fim: #059669;
+  --cor-iniciar-texto: #022c22;
+
+  /* ---------- Botão "CASH OUT" ---------- */
+  --cor-sacar-inicio: #fbbf24;
+  --cor-sacar-fim: #f59e0b;
+  --cor-sacar-texto: #451a03;
+  --cor-sacar-brilho: rgba(251, 191, 36, 0.55);
+}
+
+
+/* =====================================================================
+   BASE DA PÁGINA
+   ===================================================================== */
+
+html { -webkit-tap-highlight-color: transparent; }
+
+.corpo-pagina {
+  background: var(--cor-fundo-pagina);
+  color: var(--cor-texto);
+}
+
+.destaque        { color: var(--cor-destaque); }
+.texto-suave     { color: var(--cor-texto-suave); }
+.texto-apagado   { color: var(--cor-texto-apagado); }
+.positivo        { color: var(--cor-lucro); }
+.negativo        { color: var(--cor-prejuizo); }
+
+.rotulo {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+
+/* =====================================================================
+   PAINEL LATERAL
+   ===================================================================== */
+
+.painel {
+  background: var(--cor-painel);
+  border-color: var(--cor-borda);
+}
+
+.caixa-info {
+  background: var(--cor-caixa);
+}
+
+.tecla {
+  background: var(--cor-tecla);
+  color: var(--cor-tecla-texto);
+}
+
+/* Tecla de Cash Out piscando enquanto espera o jogador apertar uma nova */
+.tecla.aguardando {
+  background: var(--cor-tecla-aguardando);
+  color: var(--cor-tecla-aguardando-texto);
+  animation: piscar-tecla 0.8s ease-in-out infinite;
+}
+
+/* Links de texto */
+.link-discreto {
+  color: var(--cor-texto-apagado);
+  text-underline-offset: 2px;
+}
+.link-discreto:hover { color: var(--cor-texto-suave); text-decoration: underline; }
+.link-discreto:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: none; }
+
+.link-acao { color: var(--cor-destaque); }
+.link-acao:hover { text-decoration: underline; }
+.link-acao:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: none; }
+
+
+/* =====================================================================
+   CAMPO DE APOSTA E ATALHOS
+   ===================================================================== */
+
+.campo-aposta {
+  background: var(--cor-caixa);
+  border-color: var(--cor-borda-campo);
+}
+.campo-aposta:focus-within { border-color: var(--cor-destaque); }
+
+/* Remove as setinhas do input numérico */
+#campoAposta::-webkit-outer-spin-button,
+#campoAposta::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#campoAposta { -moz-appearance: textfield; appearance: textfield; }
+#campoAposta:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.botao-atalho {
+  border-radius: 0.6rem;
+  background: var(--cor-botao-atalho);
+  color: var(--cor-botao-atalho-texto);
+  padding: 0.5rem 0;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s;
+}
+.botao-atalho:hover:not(:disabled)  { background: var(--cor-botao-atalho-hover); }
+.botao-atalho:active:not(:disabled) { transform: scale(0.96); }
+.botao-atalho:disabled              { opacity: 0.4; cursor: not-allowed; }
+
+
+/* =====================================================================
+   BOTÃO PRINCIPAL (muda de aparência conforme data-estado)
+   ===================================================================== */
+
+.botao-acao {
+  transition: transform 0.1s, filter 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+}
+.botao-acao:active { transform: scale(0.98); }
+
+/* Estado "espera": Iniciar Voo */
+.botao-acao[data-estado="espera"] {
+  background: linear-gradient(135deg, var(--cor-iniciar-inicio), var(--cor-iniciar-fim));
+  color: var(--cor-iniciar-texto);
+}
+.botao-acao[data-estado="espera"]:hover { filter: brightness(1.1); }
+
+/* Estado "voando": CASH OUT (pulsando) */
+.botao-acao[data-estado="voando"] {
+  background: linear-gradient(135deg, var(--cor-sacar-inicio), var(--cor-sacar-fim));
+  color: var(--cor-sacar-texto);
+  animation: pulsar-brilho 1s ease-in-out infinite;
+}
+
+
+/* =====================================================================
+   HISTÓRICO
+   ===================================================================== */
+
+.item-historico {
+  background: var(--cor-caixa);
+  animation: deslizar-entrada 0.25s ease-out;
+}
+
+
+/* =====================================================================
+   ÁREA DO JOGO
+   ===================================================================== */
+
+.quadro-jogo {
+  border-color: var(--cor-borda);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Canvas: responsivo, mantendo a proporção 480x640 */
+#canvasJogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  background: var(--cor-fundo-canvas);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#canvasJogo.parado { cursor: default; }
+
+
+/* =====================================================================
+   ANIMAÇÕES
+   ===================================================================== */
+
+/* Saldo pisca ao ganhar ou perder */
+#saldo.piscar-ganho { animation: piscar-ganho 0.8s ease-out; }
+#saldo.piscar-perda { animation: piscar-perda 0.8s ease-out; }
+
+@keyframes piscar-ganho {
+  0%   { color: var(--cor-lucro); transform: scale(1.06); }
+  100% { color: inherit; transform: scale(1); }
+}
+@keyframes piscar-perda {
+  0%   { color: var(--cor-prejuizo); transform: scale(0.97); }
+  100% { color: inherit; transform: scale(1); }
+}
+
+/* Botão CASH OUT pulsando */
+@keyframes pulsar-brilho {
+  0%, 100% { box-shadow: 0 0 0 0 var(--cor-sacar-brilho); }
+  50%      { box-shadow: 0 0 0 12px transparent; }
+}
+
+/* Quadro do jogo treme ao crashar */
+#quadroJogo.tremer { animation: tremer 0.4s cubic-bezier(.36, .07, .19, .97); }
+@keyframes tremer {
+  10%, 90%      { transform: translateX(-2px); }
+  20%, 80%      { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60%      { transform: translateX(6px); }
+}
+
+/* Tecla de Cash Out piscando */
+@keyframes piscar-tecla { 50% { opacity: 0.55; } }
+
+/* Itens do histórico entram deslizando */
+@keyframes deslizar-entrada {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
