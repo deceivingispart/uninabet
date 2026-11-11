@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #1a1a2e;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 64px);
+  background: #16213e;
+  border-radius: 12px;
+}
+
+.tile span {
+  font-size: 40px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tile {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.selected {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+.pop {
+  animation: pop 0.3s forwards;
+}
+
+@keyframes pop {
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.tile img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tile span {
+  font-size: 40px;
+  line-height: 1;
+  pointer-events: none;
+}
