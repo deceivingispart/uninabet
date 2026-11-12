@@ -29,7 +29,7 @@ const reels = [...document.querySelectorAll(".reel")],
   msg = document.getElementById("msg"),
   credits = document.getElementById("credits"),
   btn = document.getElementById("btn");
-let saldo = 100;
+let saldo = 1000;
 const rnd = () => Math.floor(Math.random() * symbols.length);
 const show = (i, s) => {
   reels[i].innerHTML = symbols[s];
