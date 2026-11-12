@@ -1,19 +1,166 @@
+:root {
+  --desktop: #2a1a4e;
+  --desktop-2: #1c1136;
+  --chrome: #c9c4d6;
+  --chrome-light: #f4f1fa;
+  --chrome-dark: #6f6785;
+  --bonzi: #7b3fc4;
+  --bonzi-light: #b58cf0;
+  --board: #1b1340;
+  --tile: #2a2060;
+  --ink: #1b1340;
+  --face: 150px; /* tamanho do rosto do Bonzi */
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #1a1a2e;
-  color: #fff;
-  font-family: system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  background: radial-gradient(
+    circle at 50% 30%,
+    var(--desktop) 0%,
+    var(--desktop-2) 80%
+  );
+  color: var(--ink);
+  font-family: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
 }
+
+a {
+  text-decoration: none;
+}
+
+/* ---------- Layout: Bonzi | janela | Bonzi ---------- */
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 56px);
+}
+
+/* ---------- Janela estilo Windows 98 ---------- */
+
+.window {
+  background: var(--chrome);
+  border: 2px solid;
+  border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark)
+    var(--chrome-light);
+  box-shadow:
+    0 0 0 1px #000,
+    10px 12px 0 rgba(0, 0, 0, 0.35);
+  padding: 3px;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  background: linear-gradient(90deg, #4b1d8f, var(--bonzi-light));
+  color: #fff;
+}
+
+.titlebar h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.titlebar-buttons {
+  display: flex;
+  gap: 3px;
+}
+
+.titlebar-buttons i {
+  width: 18px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  font:
+    700 10px/1 Tahoma,
+    sans-serif;
+  font-style: normal;
+  color: var(--ink);
+  background: var(--chrome);
+  border: 2px solid;
+  border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark)
+    var(--chrome-light);
+}
+
+.window-body {
+  padding: 12px;
+}
+
+/* ---------- Placar ---------- */
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hud-field {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #0d0828;
+  border: 2px solid;
+  border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light)
+    var(--chrome-dark);
+}
+
+.hud-label {
+  font-size: 13px;
+  color: var(--bonzi-light);
+}
+
+.hud-value {
+  font:
+    700 24px/1 "Courier New",
+    monospace;
+  color: #7dffb0;
+  text-shadow: 0 0 6px rgba(125, 255, 176, 0.5);
+}
+
+/* ---------- Tabuleiro ---------- */
 
 #board {
   display: grid;
   grid-template-columns: repeat(8, 64px);
-  background: #16213e;
-  border-radius: 12px;
+  background: var(--board);
+  padding: 4px;
+  border: 2px solid;
+  border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light)
+    var(--chrome-dark);
+}
+
+.tile {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  /* xadrez sutil para dar leitura de grade */
+  transition: background 0.12s;
+}
+
+.tile:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tile:hover {
+  background: rgba(181, 140, 240, 0.22);
 }
 
 .tile span {
@@ -22,20 +169,20 @@ body {
   pointer-events: none;
 }
 
-.tile {
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  font-size: 40px;
-  cursor: pointer;
-  user-select: none;
+.tile img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
-.selected {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
+.selected,
+.selected:hover {
+  background: rgba(181, 140, 240, 0.4);
+  outline: 2px dashed #fff;
+  outline-offset: -4px;
 }
+
 .pop {
   animation: pop 0.3s forwards;
 }
@@ -47,15 +194,60 @@ body {
   }
 }
 
-.tile img {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  pointer-events: none;
+/* ---------- Barra de status ---------- */
+
+.statusbar {
+  margin: 3px 0 0;
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid;
+  border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light)
+    var(--chrome-dark);
 }
 
-.tile span {
-  font-size: 40px;
-  line-height: 1;
-  pointer-events: none;
+/* ---------- Bonzi nas laterais ---------- */
+
+.bonzi {
+  position: relative;
+  flex: none;
+  width: var(--face);
+  height: var(--face);
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #e9dcff, var(--bonzi-light));
+  border: 4px solid var(--chrome);
+  box-shadow:
+    0 0 0 2px #000,
+    0 0 40px rgba(181, 140, 240, 0.55);
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+/* recorta só o rosto do GIF (corpo inteiro). Ajuste left/top se precisar */
+.bonzi img {
+  position: absolute;
+  width: 290px;
+  left: -100px;
+  top: 0;
+  max-width: none;
+}
+
+.bonzi-right {
+  animation-delay: -1.6s;
+}
+
+.bonzi-right img {
+  transform: scaleX(-1);
+  left: -40px;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bonzi {
+    animation: none;
+  }
 }

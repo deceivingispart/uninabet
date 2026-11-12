@@ -2,13 +2,50 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bonzi Crush!</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Bonzi Crush!</h1>
-    <p>Pontos: <span id="score">0</span> · Combo: <span id="combo">x1</span></p>
-    <div id="board"></div>
+    <main class="stage">
+      <div class="bonzi bonzi-left" aria-hidden="true">
+        <img src="sprites/bonzi.gif" alt="" />
+      </div>
+
+      <section class="window">
+        <header class="titlebar">
+          <h1>Bonzi Crush!</h1>
+          <span class="titlebar-buttons" aria-hidden="true">
+            <i>_</i><i>▢</i><a href="../index.html">
+              <i>✕</i>
+            </a>
+          </span>
+        </header>
+
+        <div class="window-body">
+          <div class="hud">
+            <div class="hud-field">
+              <span class="hud-label">Pontos</span>
+              <span class="hud-value" id="score">0</span>
+            </div>
+            <div class="hud-field">
+              <span class="hud-label">Combo</span>
+              <span class="hud-value" id="combo">x1</span>
+            </div>
+          </div>
+
+          <div id="board"></div>
+        </div>
+
+        <footer class="statusbar">
+          Troque duas peças vizinhas para alinhar 3 ou mais.
+        </footer>
+      </section>
+
+      <div class="bonzi bonzi-right" aria-hidden="true">
+        <img src="sprites/bonzi.gif" alt="" />
+      </div>
+    </main>
 
     <script src="js/config.js"></script>
     <script src="js/utils.js"></script>
