@@ -1,0 +1,239 @@
+/* ===== CORES E TAMANHOS (mude aqui para ajustar o visual) ===== */
+:root {
+    --cor-fundo-pagina: #0e0709;
+    --cor-fundo-caixa: #1c0d10;
+    --cor-fundo-campo: #120708;
+    --cor-texto: #ffffff;
+    --cor-texto-suave: #c9b5b8;
+    --cor-principal: #b71c1c;
+    --cor-principal-destaque: #e53935;
+    --cor-dourado: #f5c542;
+    --cor-vitoria: #4caf50;
+    --cor-derrota: #e53935;
+    --cor-borda-suave: #4a2227;
+    --cor-botao-desativado: #4a4a4a;
+    --largura-caixa: 380px;
+    --tamanho-dado: 56px;
+    --fonte-titulo: Impact, "Arial Black", sans-serif;
+    --fonte-texto: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== PÁGINA ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(183, 28, 28, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(245, 197, 66, 0.12), transparent 45%),
+        var(--cor-fundo-pagina);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    text-align: center;
+}
+
+.caixa-do-jogo {
+    background: linear-gradient(160deg, #2a1216, var(--cor-fundo-caixa));
+    width: min(var(--largura-caixa), 92vw);
+    margin: 30px 0;
+    padding: 30px 26px;
+    border-radius: 20px;
+    border: 1px solid var(--cor-dourado);
+    box-shadow:
+        0 0 0 4px rgba(245, 197, 66, 0.08),
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(183, 28, 28, 0.25);
+}
+
+/* ===== TEXTOS ===== */
+.titulo-do-jogo {
+    margin: 0 0 18px;
+    font-family: var(--fonte-titulo);
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--cor-principal-destaque);
+    text-shadow: 0 0 18px rgba(229, 57, 53, 0.55), 0 2px 0 #000;
+}
+
+.texto-saldo {
+    display: inline-block;
+    margin: 0 0 26px;
+    padding: 8px 22px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cor-dourado);
+    background-color: rgba(245, 197, 66, 0.1);
+    border: 1px solid rgba(245, 197, 66, 0.4);
+    border-radius: 999px;
+}
+
+.subtitulo {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+/* ===== SEÇÕES ===== */
+.secao-aposta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.secao-resultado {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--cor-borda-suave);
+}
+
+.grupo-botoes-escolha {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* ===== BOTÕES ===== */
+.botao {
+    padding: 12px 22px;
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cor-texto);
+    background: linear-gradient(180deg, var(--cor-principal-destaque), var(--cor-principal));
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #7f1212, 0 8px 16px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.botao:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #7f1212, 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.botao-escolha {
+    flex: 1;
+    padding: 14px 0;
+    font-size: 18px;
+    background: var(--cor-fundo-campo);
+    border: 2px solid var(--cor-borda-suave);
+    box-shadow: none;
+}
+
+.botao-escolha:active {
+    box-shadow: none;
+}
+
+.botao-principal {
+    margin-top: 20px;
+    width: 100%;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.botao-selecionado {
+    color: #2a1a00;
+    background: linear-gradient(180deg, #ffe082, var(--cor-dourado));
+    border-color: var(--cor-dourado);
+    box-shadow: 0 0 18px rgba(245, 197, 66, 0.55);
+}
+
+.botao:disabled {
+    background: var(--cor-botao-desativado);
+    box-shadow: none;
+    filter: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+/* ===== CAMPO DE APOSTA ===== */
+.rotulo-aposta {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--cor-texto-suave);
+}
+
+.campo-valor-aposta {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    font-family: var(--fonte-texto);
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--cor-dourado);
+    background-color: var(--cor-fundo-campo);
+    border: 2px solid var(--cor-borda-suave);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-valor-aposta:focus {
+    border-color: var(--cor-dourado);
+    box-shadow: 0 0 14px rgba(245, 197, 66, 0.3);
+}
+
+.campo-valor-aposta::placeholder {
+    color: #6b5559;
+}
+
+/* ===== DADO E RESULTADO ===== */
+.exibicao-dado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    width: 190px;
+    height: 110px;
+    font-size: var(--tamanho-dado);
+    background: linear-gradient(145deg, #2c1519, var(--cor-fundo-campo));
+    border: 3px solid var(--cor-borda-suave);
+    border-radius: 22px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.dado-vitoria {
+    border-color: var(--cor-vitoria);
+    box-shadow: 0 0 26px rgba(76, 175, 80, 0.45);
+}
+
+.dado-derrota {
+    border-color: var(--cor-derrota);
+    box-shadow: 0 0 26px rgba(229, 57, 53, 0.45);
+}
+
+.mensagem-resultado {
+    min-height: 3em;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.mensagem-vitoria {
+    color: var(--cor-vitoria);
+}
+
+.mensagem-derrota {
+    color: var(--cor-derrota);
+}
+
+/* ===== UTILITÁRIOS ===== */
+.oculto {
+    display: none;
+}

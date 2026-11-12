@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice and Dice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="caixa-do-jogo">
+
+        <h1 class="titulo-do-jogo">Dice and Dice</h1>
+        <h2 class="texto-saldo">Saldo: R$ <span id="saldo-jogador">1000</span></h2>
+
+        <section class="secao-aposta">
+            <h3 class="subtitulo">Escolha sua aposta</h3>
+
+            <div class="grupo-botoes-escolha">
+                <button id="botao-par" class="botao botao-escolha" onclick="escolherParOuImpar('par')">Par</button>
+                <button id="botao-impar" class="botao botao-escolha" onclick="escolherParOuImpar('impar')">Ímpar</button>
+            </div>
+
+            <label for="campo-valor-aposta" class="rotulo-aposta">Valor da aposta</label>
+            <input type="number" id="campo-valor-aposta" class="campo-valor-aposta" min="1" placeholder="R$ 0">
+
+            <button id="botao-jogar" class="botao botao-principal" onclick="jogarRodada()">Jogar</button>
+        </section>
+
+        <section class="secao-resultado">
+            <h2 id="exibicao-dado" class="exibicao-dado">🎲</h2>
+            <h3 id="mensagem-resultado" class="mensagem-resultado">Teste Sua Sorte!</h3>
+
+            <button id="botao-reiniciar" class="botao botao-principal oculto" onclick="reiniciarJogo()">Tentar novamente (R$ 5.00)!</button>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
