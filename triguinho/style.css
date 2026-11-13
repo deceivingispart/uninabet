@@ -105,3 +105,23 @@ button:disabled {
   margin: 14px 0 0;
   line-height: 1.5;
 }
+
+.voltar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: #f5c542;
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.voltar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 14px #f5c54299;
+}
