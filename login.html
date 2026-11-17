@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uninabet — Aposte Seu Diploma</title>
+
+  <!-- Favicon SVG (Capelo de formatura) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a0b0b' stroke='%23facc15' stroke-width='4'/%3E%3Cpolygon points='32,14 6,26 32,38 58,26' fill='%231f2937' stroke='%23facc15' stroke-width='2'/%3E%3Cpath d='M16,31 v11 c0,4 7,8 16,8 s16,-4 16,-8 v-11' fill='%23374151'/%3E%3Cline x1='52' y1='28' x2='52' y2='44' stroke='%23facc15' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='45' r='3' fill='%23facc15'/%3E%3C/svg%3E" />
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CSS Externo -->
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="topbar">
+    <a href="#" class="brand">Uninabet</a>
+    <div class="badge-chips">
+      <span>🎓 Bônus inicial:</span>
+      <strong>1.000 fichas</strong>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container">
+    <!-- Coluna Esquerda: Identidade Visual -->
+    <section class="hero">
+      <h1>Aposte<br />Seu<br />Diploma</h1>
+      <p class="subtitle">Entre na sua conta ou crie um cadastro rápido para testar a sorte nos jogos universitários.</p>
+
+      
+    </section>
+
+    <!-- Coluna Direita: Card de Login e Cadastro -->
+    <section class="auth-card">
+      <!-- Abas de Navegação -->
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-login" data-target="login">Entrar</button>
+        <button type="button" class="tab-btn" id="tab-register" data-target="register">Cadastrar</button>
+      </div>
+
+      <!-- Mensagem de Feedback -->
+      <div id="feedback" class="feedback hidden" role="alert"></div>
+
+      <!-- FORMULÁRIO DE LOGIN (Apenas Login e Senha) -->
+      <form id="form-login" class="auth-form active" novalidate>
+        <h2 class="form-title">Acessar Conta</h2>
+
+        <div class="input-group">
+          <label for="login-user">Login</label>
+          <input type="text" id="login-user" name="login" placeholder="Digite seu login" required autocomplete="username" />
+        </div>
+
+        <div class="input-group">
+          <label for="login-pass">Senha</label>
+          <div class="password-wrapper">
+            <input type="password" id="login-pass" name="senha" placeholder="Digite sua senha" required autocomplete="current-password" />
+            <button type="button" class="toggle-pass" data-input="login-pass" aria-label="Mostrar senha">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Entrar na Plataforma</button>
+
+        <p class="switch-text">
+          Ainda não tem conta? <a href="#" id="link-to-register">Criar cadastro</a>
+        </p>
+      </form>
+
+      <!-- FORMULÁRIO DE CADASTRO (Login, Senha, Data de Nascimento e Termos) -->
+      <form id="form-register" class="auth-form" novalidate>
+        <h2 class="form-title">Criar Conta</h2>
+
+        <div class="input-group">
+          <label for="reg-user">Login</label>
+          <input type="text" id="reg-user" name="login" placeholder="Escolha seu login" required autocomplete="username" />
+        </div>
+
+        <div class="input-group">
+          <label for="reg-pass">Senha</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-pass" name="senha" placeholder="Crie uma senha (mín. 6 caracteres)" required autocomplete="new-password" />
+            <button type="button" class="toggle-pass" data-input="reg-pass" aria-label="Mostrar senha">👁️</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="reg-birth">Data de nascimento</label>
+          <input type="date" id="reg-birth" name="nascimento" required />
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="reg-terms" name="termos" required />
+          <label for="reg-terms">
+            Li e aceito os <button type="button" class="link-btn" id="open-terms">termos de uso da plataforma</button>.
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary">Finalizar Cadastro</button>
+
+        <p class="switch-text">
+          Já possui conta? <a href="#" id="link-to-login">Fazer login</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal dos Termos de Uso -->
+  <div id="terms-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Termos de Uso — Uninabet</h3>
+        <button type="button" class="close-modal" id="close-terms" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Finalidade Recreativa:</strong> A Uninabet é uma plataforma recreativa temática. As fichas virtuais não possuem valor monetário real.</p>
+        <p><strong>2. Idade Mínima:</strong> O cadastro é permitido apenas para usuários com 18 anos ou mais, conforme a data de nascimento informada.</p>
+        <p><strong>3. Segurança da Conta:</strong> O usuário é responsável por manter seu login e senha em sigilo.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="accept-terms-btn">Concordar e Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Externo -->
+  <script src="login.js"></script>
+</body>
+</html>
