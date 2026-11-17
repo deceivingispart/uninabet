@@ -1,0 +1,421 @@
+:root {
+  --bg-center: #8f1616;
+  --bg-edge: #420707;
+  --card-bg: #3b0808;
+  --input-bg: #270404;
+  --gold: #facc15;
+  --gold-hover: #fde047;
+  --gold-dark: #ca8a04;
+  --casino-green: #14532d;
+  --text-light: #fffbeb;
+  --text-muted: #fcd34d;
+  --error-bg: #7f1d1d;
+  --success-bg: #14532d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-light);
+  background: radial-gradient(circle at 65% 30%, var(--bg-center) 0%, #630c0c 50%, var(--bg-edge) 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabeçalho */
+.topbar {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.badge-chips {
+  background: rgba(39, 4, 4, 0.85);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.badge-chips strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+/* Layout Principal */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 28px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Coluna Esquerda */
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(3rem, 5.5vw, 4.6rem);
+  line-height: 1.03;
+  color: var(--gold);
+  text-shadow: 0 5px 0 #3b0707, 0 10px 20px rgba(0, 0, 0, 0.45);
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #fde68a;
+  max-width: 420px;
+  margin-bottom: 28px;
+}
+
+/* Caça-níquel decorativo igual ao site */
+.slot-preview {
+  display: inline-block;
+  background: var(--casino-green);
+  border: 4px solid var(--gold);
+  border-radius: 18px;
+  padding: 18px 22px 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.reels {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.reel {
+  width: 68px;
+  height: 68px;
+  background: #fefce8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  box-shadow: inset 0 -4px 0 #e5e7eb;
+}
+
+.slot-footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.slot-footer strong {
+  color: var(--gold);
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* Card de Autenticação */
+.auth-card {
+  background: rgba(59, 8, 8, 0.92);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+}
+
+/* Abas */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--input-bg);
+  border: 1.5px solid rgba(250, 204, 21, 0.4);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 22px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #fde68a;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  padding: 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+  background: var(--gold);
+  color: #3b0707;
+  box-shadow: 0 3px 0 var(--gold-dark);
+}
+
+/* Mensagem de Feedback */
+.feedback {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: 1.5px solid var(--gold);
+}
+
+.feedback.error {
+  background: var(--error-bg);
+  color: #fecaca;
+  border-color: #f87171;
+}
+
+.feedback.success {
+  background: var(--success-bg);
+  color: #bbf7d0;
+  border-color: #4ade80;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Formulários */
+.auth-form {
+  display: none;
+}
+
+.auth-form.active {
+  display: block;
+}
+
+.form-title {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--gold);
+  font-size: 1.55rem;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  background: var(--input-bg);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
+}
+
+/* Ícone de calendário branco em navegadores Webkit */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(83%) sepia(47%) saturate(1022%) hue-rotate(356deg) brightness(102%) contrast(97%);
+  cursor: pointer;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 44px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.toggle-pass:hover {
+  opacity: 1;
+}
+
+/* Checkbox Termos */
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0 22px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Botão Principal */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #3b0707;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--gold-dark);
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--gold-hover);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--gold-dark);
+}
+
+.switch-text {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #fde68a;
+}
+
+.switch-text a {
+  color: var(--gold);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+/* Modal Termos de Uso */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.modal-header h3 {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--gold);
+  font-size: 1.35rem;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-body {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #fef3c7;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .auth-card {
+    text-align: left;
+  }
+}
