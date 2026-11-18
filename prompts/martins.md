@@ -29,7 +29,9 @@
           </div>
 
 ```
+
 ---
+
 ```
   claude, separa esse arquivo em modulos pra mim
   const ROWS = 8;
@@ -57,4 +59,10 @@
     return false;
   } ...
 ```
+
 > o prompt acima tinha aproximadamente 400 linhas de código, removi metade pra não ficar um arquivo gigante, mas, da pra ver o conteúdo gerado simplesmente olhando os arquivos adicionados em `bonzi-crush/js` no commit
+
+```
+  eu criei um campo 'fichas" no banco de dados, eu quero que no lugar do botão "entrar", quando o usuario ja tiver logado, fique as fichas do usuário, portanto, isso deve ficar sempre atualizado
+  (usando claude code instalado no projeto, com acesso aos arquivos)
+```
