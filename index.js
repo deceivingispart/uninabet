@@ -5,15 +5,32 @@ const db = createClient(
 );
 
 const btn = document.getElementById("fichas-btn");
+const sairBtn = document.getElementById("sair-btn");
+const hrefLoginInicial = btn.getAttribute("href") || "login/login.html";
 
 function mostrarFichas(qtd) {
   btn.textContent = `🪙 ${Number(qtd).toLocaleString("pt-BR")} fichas`;
   btn.removeAttribute("href"); // deixa de ser link pro login
+  sairBtn.hidden = false;
 }
+
+function mostrarDeslogado() {
+  btn.textContent = "Entrar";
+  btn.setAttribute("href", hrefLoginInicial);
+  sairBtn.hidden = true;
+}
+
+sairBtn.addEventListener("click", () => {
+  localStorage.removeItem("uninabet_login");
+  mostrarDeslogado();
+});
 
 async function atualizarFichas() {
   const salvo = JSON.parse(localStorage.getItem("uninabet_login"));
-  if (!salvo) return; // não logado: continua o botão "Entrar"
+  if (!salvo) {
+    mostrarDeslogado();
+    return; // não logado: continua o botão "Entrar"
+  }
 
   // mostra o valor guardado no navegador na hora, pra não piscar "Entrar"
   mostrarFichas(salvo.fichas ?? 0);
