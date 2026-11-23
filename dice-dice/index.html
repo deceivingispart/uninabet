@@ -8,34 +8,49 @@
 </head>
 <body>
 
-    <main class="caixa-do-jogo">
+    <!-- Botão de voltar: troque o href pela página do menu principal dos jogos -->
+    <a id="botao-voltar" class="botao-voltar" href="../index.html">← Voltar</a>
 
+    <!-- Tela exibida para quem não está logado -->
+    <main id="tela-login" class="caixa-do-jogo oculto">
         <h1 class="titulo-do-jogo">Dice and Dice</h1>
-        <h2 class="texto-saldo">Saldo: R$ <span id="saldo-jogador">1000</span></h2>
+        <h2 class="texto-saldo">Acesso necessário</h2>
+        <p id="mensagem-login" class="mensagem-resultado">
+            Você precisa entrar na sua conta para jogar.
+        </p>
+        <button id="botao-entrar" class="botao botao-principal">Entrar</button>
+    </main>
+
+    <!-- Jogo só é exibido depois da validação do login e do carregamento do saldo -->
+    <main id="tela-jogo" class="caixa-do-jogo oculto">
+        <h1 class="titulo-do-jogo">Dice and Dice</h1>
+        <h2 class="texto-saldo">Saldo: R$ <span id="saldo-jogador">0</span></h2>
 
         <section class="secao-aposta">
             <h3 class="subtitulo">Escolha sua aposta</h3>
 
             <div class="grupo-botoes-escolha">
-                <button id="botao-par" class="botao botao-escolha" onclick="escolherParOuImpar('par')">Par</button>
-                <button id="botao-impar" class="botao botao-escolha" onclick="escolherParOuImpar('impar')">Ímpar</button>
+                <button id="botao-par" class="botao botao-escolha">Par</button>
+                <button id="botao-impar" class="botao botao-escolha">Ímpar</button>
             </div>
 
             <label for="campo-valor-aposta" class="rotulo-aposta">Valor da aposta</label>
-            <input type="number" id="campo-valor-aposta" class="campo-valor-aposta" min="1" placeholder="R$ 0">
+            <input type="number" id="campo-valor-aposta" class="campo-valor-aposta"
+                   min="1" step="1" placeholder="R$ 0">
 
-            <button id="botao-jogar" class="botao botao-principal" onclick="jogarRodada()">Jogar</button>
+            <button id="botao-jogar" class="botao botao-principal">Jogar</button>
         </section>
 
         <section class="secao-resultado">
             <h2 id="exibicao-dado" class="exibicao-dado">🎲</h2>
-            <h3 id="mensagem-resultado" class="mensagem-resultado">Teste Sua Sorte!</h3>
+            <h3 id="mensagem-resultado" class="mensagem-resultado">Faça sua aposta!</h3>
 
-            <button id="botao-reiniciar" class="botao botao-principal oculto" onclick="reiniciarJogo()">Tentar novamente (R$ 5.00)!</button>
+            <button id="botao-reiniciar" class="botao botao-principal oculto">
+                Tentar novamente (R$ 5.00)!
+            </button>
         </section>
-
     </main>
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
