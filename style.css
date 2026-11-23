@@ -13,6 +13,7 @@
   margin: 0;
   padding: 0;
 }
+
 html {
   scroll-behavior: smooth;
 }
@@ -46,13 +47,12 @@ a {
   text-decoration: none;
 }
 
-
 /* TOPO */
 .nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 6vw;
+  padding: 18px 20px 18px 6vw;
 }
 
 .logo {
@@ -61,18 +61,36 @@ a {
   text-shadow: 0 3px 0 var(--vinho);
 }
 
+.nav-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .fichas {
   font-family: "Lilita One", Impact, sans-serif;
   font-weight: 600;
   letter-spacing: 0.5px;
   font-size: 20px;
   background-color: rgba(0, 0, 0, 0.439);
-  padding: 10px;
+  padding: 10px 16px;
   border: 3px solid var(--ouro);
   border-radius: 30px;
+  color: var(--creme);
+  line-height: 1;
 }
 
+.sair-btn {
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
 
+.sair-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 200, 61, 0.18);
+}
 
 .hero {
   display: grid;
