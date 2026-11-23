@@ -16,7 +16,8 @@
         <header class="titlebar">
           <h1>Bonzi Crush!</h1>
           <span class="titlebar-buttons" aria-hidden="true">
-            <i>_</i><i>▢</i><a href="../index.html">
+            <i>_</i><i>▢</i
+            ><a href="../index.html">
               <i>✕</i>
             </a>
           </span>
@@ -32,9 +33,33 @@
               <span class="hud-label">Combo</span>
               <span class="hud-value" id="combo">x1</span>
             </div>
+            <div class="hud-field">
+              <span class="hud-label">Mult.</span>
+              <span class="hud-value" id="mult">x1</span>
+            </div>
+          </div>
+
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-label">Progresso</span>
+              <div class="bar bar-progress">
+                <div class="bar-fill" id="progress-fill"></div>
+                <div id="marcos"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Tempo</span>
+              <div class="bar bar-time">
+                <div class="bar-fill" id="time-fill"></div>
+                <span class="bar-text" id="time-text">30s</span>
+              </div>
+            </div>
           </div>
 
           <div id="board"></div>
+
+          <!-- menu de aposta / resultado -->
+          <div id="overlay" class="overlay"></div>
         </div>
 
         <footer class="statusbar">
@@ -46,12 +71,8 @@
         <img src="sprites/bonzi.gif" alt="" />
       </div>
     </main>
-
     <script src="js/config.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/render.js"></script>
-    <script src="js/matches.js"></script>
-    <script src="js/board.js"></script>
-    <script src="js/game.js"></script>
+    <script type="module" src="js/game.js"></script>
+    <script src="js/db.js"></script>
   </body>
 </html>

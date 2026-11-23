@@ -1,7 +1,28 @@
-const ROWS = 8;
-const COLS = 8;
-const SYMBOLS = ["🍎", "🍋", "sprites/trigo.webp", "sprites/bonzi.gif"];
+// Todos os números do Bonzi Crush ficam aqui. Mexa à vontade pra balancear.
 
-const boardElement = document.getElementById("board");
-const scoreElement = document.getElementById("score");
-const comboElement = document.getElementById("combo");
+export const N = 8; // tamanho do tabuleiro (8x8)
+export const SIMBOLOS = ["🍎", "🍋", "🍇", "sprites/trigo.webp", "sprites/bonzi.gif"];
+export const CAVEIRA = "💀"; // não forma match; some quando o SEU match encosta nela
+
+export const CAVEIRAS = {
+  chance: 0.35, // chance de aparecer uma caveira depois de cada jogada válida
+  max: 3, // máximo de caveiras no tabuleiro
+  perdaProgresso: 25, // peças de progresso perdidas por caveira estourada
+};
+
+export const TEMPO = {
+  inicial: 30,
+  max: 45,
+  match: 1, // ganho por match
+  combo: 0.75, // extra por nível de combo acima de 1
+  erro: 3, // perde ao trocar sem formar match
+  caveira: 5, // perde por caveira estourada
+  dreno: 0.3, // o tempo cai mais rápido a cada marca atingida
+};
+
+// [peças destruídas, multiplicador da pontuação]
+export const MARCOS = [[30, 1.25], [80, 1.5], [150, 2], [250, 2.5]];
+
+// Pagamento: vale a primeira faixa em que os pontos são MENORES que o limite
+// [limite de pontos, x da aposta]
+export const FAIXAS = [[800, 0], [1300, 0.5], [1800, 1], [2600, 1.5], [3500, 3], [Infinity, 5]];

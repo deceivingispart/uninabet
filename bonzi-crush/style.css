@@ -251,3 +251,198 @@ a {
     animation: none;
   }
 }
+
+/* ===== COLE ISSO NO FINAL DO style.css ===== */
+
+.window-body {
+  position: relative;
+}
+
+.hud {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- Barras ---------- */
+
+.bars {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-top: 14px; /* espaço pros rótulos das marcas */
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bar {
+  position: relative;
+  height: 22px;
+  background: #0d0828;
+  border: 2px solid;
+  border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light)
+    var(--chrome-dark);
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+}
+
+.bar-progress .bar-fill {
+  background: linear-gradient(90deg, var(--bonzi), var(--bonzi-light));
+  transition: width 0.25s;
+}
+
+.bar-time .bar-fill {
+  background: #4ade80;
+  transition: width 0.1s linear;
+}
+
+.bar-time .bar-fill.baixo {
+  background: #f87171;
+}
+
+.bar-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 12px/1 "Courier New", monospace;
+  color: #fff;
+  text-shadow: 0 1px 0 #000;
+}
+
+#marcos {
+  position: absolute;
+  inset: 0;
+}
+
+.marco {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-2px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.marco::after {
+  content: attr(data-label);
+  position: absolute;
+  top: -16px;
+  right: -2px;
+  font: 700 11px/1 Tahoma, sans-serif;
+  color: var(--chrome-dark);
+}
+
+.marco.ativo {
+  background: #ffd23d;
+}
+
+.marco.ativo::after {
+  color: var(--bonzi);
+}
+
+/* ---------- Menu de aposta ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 8, 40, 0.88);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.painel {
+  width: min(340px, 90%);
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  background: var(--chrome);
+  border: 2px solid;
+  border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark)
+    var(--chrome-light);
+  box-shadow: 0 0 0 1px #000;
+}
+
+.painel h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.painel p {
+  margin: 0;
+}
+
+.painel input {
+  width: 100%;
+  padding: 8px;
+  font: 700 20px/1 "Courier New", monospace;
+  text-align: center;
+  color: #7dffb0;
+  background: #0d0828;
+  border: 2px solid;
+  border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light)
+    var(--chrome-dark);
+}
+
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.painel button,
+.btn {
+  padding: 8px 10px;
+  font: 700 14px Tahoma, Verdana, sans-serif;
+  color: var(--ink);
+  background: var(--chrome);
+  border: 2px solid;
+  border-color: var(--chrome-light) var(--chrome-dark) var(--chrome-dark)
+    var(--chrome-light);
+  cursor: pointer;
+}
+
+.painel button:active,
+.btn:active {
+  border-color: var(--chrome-dark) var(--chrome-light) var(--chrome-light)
+    var(--chrome-dark);
+}
+
+.painel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.painel .btn {
+  display: block;
+  background: var(--bonzi);
+  color: #fff;
+}
+
+.erro {
+  min-height: 1em;
+  font-size: 13px;
+  color: #b3121f;
+}
+
+.dica {
+  font-size: 12px;
+  color: var(--chrome-dark);
+}
