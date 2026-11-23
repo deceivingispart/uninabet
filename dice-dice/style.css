@@ -233,7 +233,29 @@ body {
     color: var(--cor-derrota);
 }
 
+/* ===== BOTÃO DE VOLTAR (canto superior direito) ===== */
+.botao-voltar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cor-dourado);
+    text-decoration: none;
+    background-color: var(--cor-fundo-caixa);
+    border: 1px solid var(--cor-dourado);
+    border-radius: 999px;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.botao-voltar:hover {
+    color: #2a1a00;
+    background-color: var(--cor-dourado);
+    transform: translateY(-2px);
+}
+
 /* ===== UTILITÁRIOS ===== */
 .oculto {
-    display: none;
+    display: none !important;
 }

@@ -1,14 +1,18 @@
-// ===== CONFIGURAÇÕES DO JOGO (mude aqui para ajustar o jogo) =====
-const SALDO_INICIAL = 1000;
+import { getValor, addValor, removeValor, estaLogado } from "../fichas.js";
+
+// ===== CONFIGURAÇÕES DO JOGO =====
 const SALDO_AO_REINICIAR = 5;
 const LADOS_DO_DADO = 6;
 const MULTIPLICADOR_PREMIO = 2;
 
-// ===== ESTADO DO JOGO =====
-let saldoJogador = SALDO_INICIAL;
-let escolhaDoJogador = "";
+// Altere este caminho para a página de login do seu projeto.
+const URL_LOGIN = "../login/login.html";
 
 // ===== ELEMENTOS DA TELA =====
+const telaLogin = document.getElementById("tela-login");
+const telaJogo = document.getElementById("tela-jogo");
+const botaoEntrar = document.getElementById("botao-entrar");
+
 const textoSaldo = document.getElementById("saldo-jogador");
 const campoValorAposta = document.getElementById("campo-valor-aposta");
 const exibicaoDado = document.getElementById("exibicao-dado");
@@ -18,8 +22,82 @@ const botaoImpar = document.getElementById("botao-impar");
 const botaoJogar = document.getElementById("botao-jogar");
 const botaoReiniciar = document.getElementById("botao-reiniciar");
 
+// ===== ESTADO =====
+let saldoJogador = null;
+let escolhaDoJogador = "";
+let jogoInicializado = false;
+let processando = false;
+
+// ===== INICIALIZAÇÃO E LOGIN =====
+botaoEntrar.addEventListener("click", function () {
+    window.location.href = URL_LOGIN;
+});
+
+async function iniciarJogo() {
+    if (!estaLogado()) {
+        telaLogin.classList.remove("oculto");
+        telaJogo.classList.add("oculto");
+        return;
+    }
+
+    telaLogin.classList.add("oculto");
+    telaJogo.classList.remove("oculto");
+    mensagemResultado.innerText = "Carregando seu saldo...";
+
+    try {
+        const saldo = await getValor();
+
+        if (saldo === null) {
+            telaJogo.classList.add("oculto");
+            telaLogin.classList.remove("oculto");
+            document.getElementById("mensagem-login").innerText =
+                "Não foi possível carregar sua conta. Entre novamente para continuar.";
+            return;
+        }
+
+        saldoJogador = saldo;
+        textoSaldo.innerText = saldoJogador;
+        jogoInicializado = true;
+        mensagemResultado.innerText = "Faça sua aposta!";
+
+        if (saldoJogador <= 0) {
+            encerrarJogo();
+        }
+    } catch (erro) {
+        console.error("Erro ao carregar saldo:", erro);
+        telaJogo.classList.add("oculto");
+        telaLogin.classList.remove("oculto");
+        document.getElementById("mensagem-login").innerText =
+            "Ocorreu um erro ao carregar sua conta. Tente novamente.";
+    }
+}
+
+// Atualiza o contador quando a biblioteca informar mudança no saldo.
+window.addEventListener("fichas:mudou", function (evento) {
+    saldoJogador = evento.detail;
+    textoSaldo.innerText = saldoJogador;
+});
+
+// ===== EVENTOS DO JOGO =====
+botaoPar.addEventListener("click", function () {
+    escolherParOuImpar("par");
+});
+
+botaoImpar.addEventListener("click", function () {
+    escolherParOuImpar("impar");
+});
+
+botaoJogar.addEventListener("click", jogarRodada);
+botaoReiniciar.addEventListener("click", reiniciarJogo);
+
 // ===== FUNÇÕES =====
+function usuarioPodeJogar() {
+    return estaLogado() && jogoInicializado && !processando;
+}
+
 function escolherParOuImpar(lado) {
+    if (!usuarioPodeJogar()) return;
+
     escolhaDoJogador = lado;
 
     botaoPar.classList.remove("botao-selecionado");
@@ -35,47 +113,85 @@ function escolherParOuImpar(lado) {
     mensagemResultado.innerText = "Você escolheu " + lado.toUpperCase();
 }
 
-function jogarRodada() {
-    let valorDaAposta = Number(campoValorAposta.value);
+async function jogarRodada() {
+    if (!usuarioPodeJogar()) return;
+
+    const valorDaAposta = Number(campoValorAposta.value);
 
     if (escolhaDoJogador === "") {
         alert("Escolha par ou ímpar!");
         return;
     }
 
-    if (valorDaAposta < 1 || valorDaAposta > saldoJogador) {
-        alert("Valor de aposta inválido!");
+    if (!Number.isInteger(valorDaAposta) || valorDaAposta < 1 || valorDaAposta > saldoJogador) {
+        alert("Valor de aposta inválido! Digite um número inteiro dentro do seu saldo.");
         return;
     }
 
-    let numeroSorteado = Math.floor(Math.random() * LADOS_DO_DADO) + 1;
-    let tipoDoNumeroSorteado = numeroSorteado % 2 === 0 ? "par" : "impar";
+    processando = true;
+    botaoJogar.disabled = true;
 
-    exibicaoDado.innerText = "🎲 " + numeroSorteado;
+    try {
+        // A cobrança acontece ANTES do sorteio. Se retornar null, não inicia a rodada.
+        const novoSaldo = await removeValor(valorDaAposta);
 
-    if (escolhaDoJogador === tipoDoNumeroSorteado) {
-        let lucro = valorDaAposta * (MULTIPLICADOR_PREMIO - 1);
-        saldoJogador += lucro;
+        if (novoSaldo === null) {
+            mensagemResultado.className = "mensagem-resultado mensagem-derrota";
+            mensagemResultado.innerText =
+                "Não foi possível cobrar a aposta. Verifique seu saldo e tente novamente.";
+            return;
+        }
 
-        exibicaoDado.className = "exibicao-dado dado-vitoria";
+        saldoJogador = novoSaldo;
+        textoSaldo.innerText = saldoJogador;
 
-        mensagemResultado.className = "mensagem-resultado mensagem-vitoria";
-        mensagemResultado.innerText =
-            "Deu " + numeroSorteado + " (" + tipoDoNumeroSorteado.toUpperCase() + "). Você ganhou R$ " + lucro + "!";
-    } else {
-        saldoJogador -= valorDaAposta;
+        const numeroSorteado = Math.floor(Math.random() * LADOS_DO_DADO) + 1;
+        const tipoDoNumeroSorteado = numeroSorteado % 2 === 0 ? "par" : "impar";
 
-        exibicaoDado.className = "exibicao-dado dado-derrota";
+        exibicaoDado.innerText = "🎲 " + numeroSorteado;
 
+        if (escolhaDoJogador === tipoDoNumeroSorteado) {
+            // O prêmio total é 2x a aposta; a aposta já foi debitada acima.
+            const premio = valorDaAposta * MULTIPLICADOR_PREMIO;
+            const saldoComPremio = await addValor(premio);
+
+            exibicaoDado.className = "exibicao-dado dado-vitoria";
+
+            if (saldoComPremio === null) {
+                mensagemResultado.className = "mensagem-resultado mensagem-derrota";
+                mensagemResultado.innerText =
+                    "Você acertou, mas não foi possível creditar o prêmio. Entre em contato com o suporte.";
+                return;
+            }
+
+            saldoJogador = saldoComPremio;
+            textoSaldo.innerText = saldoJogador;
+
+            mensagemResultado.className = "mensagem-resultado mensagem-vitoria";
+            mensagemResultado.innerText =
+                "Deu " + numeroSorteado + " (" + tipoDoNumeroSorteado.toUpperCase() +
+                "). Você ganhou R$ " + premio + "!";
+        } else {
+            exibicaoDado.className = "exibicao-dado dado-derrota";
+            mensagemResultado.className = "mensagem-resultado mensagem-derrota";
+            mensagemResultado.innerText =
+                "Deu " + numeroSorteado + " (" + tipoDoNumeroSorteado.toUpperCase() +
+                "). Você perdeu R$ " + valorDaAposta + "!";
+        }
+
+        if (saldoJogador === 0) {
+            encerrarJogo();
+        }
+    } catch (erro) {
+        console.error("Erro ao processar rodada:", erro);
         mensagemResultado.className = "mensagem-resultado mensagem-derrota";
         mensagemResultado.innerText =
-            "Deu " + numeroSorteado + " (" + tipoDoNumeroSorteado.toUpperCase() + "). Você perdeu R$ " + valorDaAposta + "!";
-    }
-
-    textoSaldo.innerText = saldoJogador;
-
-    if (saldoJogador === 0) {
-        encerrarJogo();
+            "Ocorreu um erro ao processar a aposta. Atualize a página antes de jogar novamente.";
+    } finally {
+        processando = false;
+        if (saldoJogador > 0 && jogoInicializado) {
+            botaoJogar.disabled = false;
+        }
     }
 }
 
@@ -85,18 +201,41 @@ function encerrarJogo() {
     botaoReiniciar.classList.remove("oculto");
 }
 
-function reiniciarJogo() {
-    saldoJogador = SALDO_AO_REINICIAR;
-    escolhaDoJogador = "";
+async function reiniciarJogo() {
+    if (!estaLogado() || !jogoInicializado || processando) return;
 
-    textoSaldo.innerText = saldoJogador;
-    exibicaoDado.innerText = "🎲";
-    exibicaoDado.className = "exibicao-dado";
-    mensagemResultado.className = "mensagem-resultado";
-    mensagemResultado.innerText = "Faça sua aposta!";
-    campoValorAposta.value = "";
-    botaoPar.classList.remove("botao-selecionado");
-    botaoImpar.classList.remove("botao-selecionado");
-    botaoJogar.disabled = false;
-    botaoReiniciar.classList.add("oculto");
+    processando = true;
+    botaoReiniciar.disabled = true;
+
+    try {
+        // Mantém o comportamento do jogo original: concede 5 fichas ao reiniciar.
+        const novoSaldo = await addValor(SALDO_AO_REINICIAR);
+
+        if (novoSaldo === null) {
+            mensagemResultado.innerText = "Não foi possível adicionar fichas. Tente novamente.";
+            return;
+        }
+
+        saldoJogador = novoSaldo;
+        escolhaDoJogador = "";
+
+        textoSaldo.innerText = saldoJogador;
+        exibicaoDado.innerText = "🎲";
+        exibicaoDado.className = "exibicao-dado";
+        mensagemResultado.className = "mensagem-resultado";
+        mensagemResultado.innerText = "Faça sua aposta!";
+        campoValorAposta.value = "";
+        botaoPar.classList.remove("botao-selecionado");
+        botaoImpar.classList.remove("botao-selecionado");
+        botaoJogar.disabled = false;
+        botaoReiniciar.classList.add("oculto");
+    } catch (erro) {
+        console.error("Erro ao reiniciar jogo:", erro);
+        mensagemResultado.innerText = "Ocorreu um erro ao reiniciar. Tente novamente.";
+    } finally {
+        processando = false;
+        botaoReiniciar.disabled = false;
+    }
 }
+
+iniciarJogo();

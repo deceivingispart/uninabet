@@ -75,3 +75,21 @@
     </head>
 
 ```
+
+```
+
+    Refatore o jogo "Dice and Dice" para funcionar com <script type="module" src="app.js"></script>, sem quebrar nada, para poder conectar um banco de dados depois. A IA removeu os onclick do HTML e passou os eventos dos botões (Par, Ímpar, Jogar e Tentar novamente) para addEventListener no app.js, mantendo a estrutura e a lógica do jogo.
+
+```
+
+```
+
+    Adicione um botão de voltar no canto superior direito para ../index.html, sua mensagem deve ser uma (seta para esquerda) Voltar
+
+```
+
+```
+
+    Reorganize a integração do dice-dice com o fichas.js, organizando de forma sistematica, reorganize a tela de quando o jogador entrar no jogo sem estar logado, impedindo ele de jogar ate que faça o login.
+
+```
