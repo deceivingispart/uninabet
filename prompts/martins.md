@@ -66,3 +66,11 @@
   eu criei um campo 'fichas" no banco de dados, eu quero que no lugar do botão "entrar", quando o usuario ja tiver logado, fique as fichas do usuário, portanto, isso deve ficar sempre atualizado
   (usando claude code instalado no projeto, com acesso aos arquivos)
 ```
+
+```
+  coloca um menu pra apostar uma quantidade de fichas antes de começar o jogo
+
+  adiciona duas barras, uma vai ser de progresso, quero que tenha "marcas" que vai multiplicando a pontuação, ou seja, quanto mais a pessoa jogar, mais vai multiplicando a pontuação, claro, não faz algo muito absurdo pra nao ser super facil
+
+  a outra barra é um tempo, ele vai abaixando, mas aumenta quando o usuário faz uma "ação correta", e aumenta um pouco mais quando é combo
+```
