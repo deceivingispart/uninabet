@@ -1,3 +1,5 @@
+import { getValor, addValor, removeValor, estaLogado } from "../fichas.js";
+
 // ---------------------------------------------------------------
 // CONFIGURAÇÃO  (é aqui que você muda as regras do jogo)
 // ---------------------------------------------------------------
