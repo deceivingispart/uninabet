@@ -8,8 +8,8 @@ const APOSTA_INICIAL = 10; // precisa ser um dos valores acima
 const MULT_PERSONAGEM = 3; // linha de 3 personagens iguais paga aposta x 3
 const MULT_TRIGUINHO = 15; // linha de 3 triguinhos paga aposta x 15
 
-// Página de login do site
-const URL_LOGIN = "../login/login.html";
+// Para onde mandar quem não está logado (a página inicial tem o login)
+const URL_INICIO = "../index.html";
 
 // ---------------------------------------------------------------
 // SÍMBOLOS (imagens da pasta "imagens/")
@@ -46,9 +46,7 @@ const LINHAS = [
 const $ = (id) => document.getElementById(id);
 const grade = $("reels"), msg = $("msg"), btn = $("btn"),
   saldoEl = $("saldo"), apostaEl = $("aposta"),
-  menos = $("menos"), mais = $("mais"), info = $("info"),
-  telaLogin = $("tela-login"), telaJogo = $("tela-jogo"),
-  botaoEntrar = $("botao-entrar"), msgLogin = $("mensagem-login");
+  menos = $("menos"), mais = $("mais"), info = $("info");
 
 for (let i = 0; i < 9; i++) grade.innerHTML += '<div class="reel"></div>';
 const reels = [...grade.children];
@@ -80,32 +78,21 @@ function atualiza() {
 }
 
 // ---------------------------------------------------------------
-// LOGIN E CARREGAMENTO DO SALDO
+// CARREGAMENTO DO SALDO
 // ---------------------------------------------------------------
-botaoEntrar.addEventListener("click", () => {
-  window.location.href = URL_LOGIN;
-});
-
-function mostrarLogin(texto) {
-  telaJogo.classList.add("oculto");
-  telaLogin.classList.remove("oculto");
-  if (texto) msgLogin.textContent = texto;
-}
-
 async function iniciarJogo() {
+  // Sem login, volta para a página inicial (onde fica o login)
   if (!estaLogado()) {
-    mostrarLogin();
+    window.location.href = URL_INICIO;
     return;
   }
 
-  telaLogin.classList.add("oculto");
-  telaJogo.classList.remove("oculto");
   msg.textContent = "Carregando seu saldo...";
 
   try {
     const valor = await getValor();
     if (valor === null) {
-      mostrarLogin("Não foi possível carregar sua conta. Entre novamente para continuar.");
+      window.location.href = URL_INICIO;
       return;
     }
     saldo = valor;
@@ -114,7 +101,7 @@ async function iniciarJogo() {
     atualiza();
   } catch (erro) {
     console.error("Erro ao carregar saldo:", erro);
-    mostrarLogin("Ocorreu um erro ao carregar sua conta. Tente novamente.");
+    msg.textContent = "Erro ao carregar sua conta. Atualize a página.";
   }
 }
 
