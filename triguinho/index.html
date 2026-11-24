@@ -12,26 +12,18 @@
 
 <div class="game">
   <h1> Jogo do Triguinho </h1>
-
-  <div id="tela-login" class="oculto">
-    <p id="mensagem-login">Entre na sua conta para jogar.</p>
-    <button id="botao-entrar">ENTRAR</button>
+  <div class="reels" id="reels"></div>
+  <div id="msg">Carregando...</div>
+  <div class="saldo">Saldo: <b id="saldo"></b></div>
+  <div class="aposta">
+    Aposta:
+    <button class="mini" id="menos" aria-label="Diminuir aposta">−</button>
+    <b id="aposta"></b>
+    <button class="mini" id="mais" aria-label="Aumentar aposta">+</button>
   </div>
-
-  <div id="tela-jogo" class="oculto">
-    <div class="reels" id="reels"></div>
-    <div id="msg">Boa sorte!</div>
-    <div class="saldo">Saldo: <b id="saldo"></b></div>
-    <div class="aposta">
-      Aposta:
-      <button class="mini" id="menos" aria-label="Diminuir aposta">−</button>
-      <b id="aposta"></b>
-      <button class="mini" id="mais" aria-label="Aumentar aposta">+</button>
-    </div>
-    <button id="btn">GIRAR</button>
-    <p class="info" id="info"></p>
-    <p class="info">Jogo de brincadeira, com dinheiro fictício.</p>
-  </div>
+  <button id="btn">GIRAR</button>
+  <p class="info" id="info"></p>
+  <p class="info">Jogo de brincadeira, com dinheiro fictício.</p>
 </div>
 
 <script type="module" src="script.js"></script>
