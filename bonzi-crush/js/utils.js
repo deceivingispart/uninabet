@@ -1,50 +1,46 @@
-function wait(milliseconds) {
-  return new Promise(function (resolve) {
-    setTimeout(resolve, milliseconds);
-  });
-}
+import { SIMBOLOS, MARCOS, FAIXAS, PONTOS_POR_PECA } from "./config.js";
 
-function randomSymbol() {
-  const index = Math.floor(Math.random() * SYMBOLS.length);
-  return SYMBOLS[index];
-}
+export const $ = (id) => document.getElementById(id);
+export const esperar = (ms) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+export const fmt = (n) => Number(n).toLocaleString("pt-BR");
+export const fmtMult = (m) => "x" + String(m).replace(".", ",");
+export const ehImagem = (simbolo) =>
+  /\.(png|gif|jpe?g|webp|svg)$/.test(simbolo);
+export const sortearSimbolo = () =>
+  SIMBOLOS[Math.floor(Math.random() * SIMBOLOS.length)];
 
-function isImage(symbol) {
-  const extensions = [".png", ".gif", ".jpg", ".jpeg", ".webp", ".svg"];
+// posições viram texto "linha,coluna" pra caber num Set
+export const chave = (linha, coluna) => linha + "," + coluna;
+export const posicao = (k) => k.split(",").map(Number);
 
-  for (const extension of extensions) {
-    if (symbol.endsWith(extension)) {
-      return true;
+// a e b são { linha, coluna }
+export const saoVizinhas = (a, b) =>
+  Math.abs(a.linha - b.linha) + Math.abs(a.coluna - b.coluna) === 1;
+export const mesmaPeca = (a, b) =>
+  a !== null && a.linha === b.linha && a.coluna === b.coluna;
+
+// ===== REGRAS DE PONTUAÇÃO E PAGAMENTO =====
+export const ULTIMO_MARCO = MARCOS[MARCOS.length - 1][0];
+
+// multiplicador e nº de marcos atingidos, calculados a partir do progresso
+export function bonusDoProgresso(progresso) {
+  let mult = 1;
+  let marcos = 0;
+  for (const [em, multDoMarco] of MARCOS) {
+    if (progresso >= em) {
+      mult = multDoMarco;
+      marcos++;
     }
   }
-
-  return false;
+  return { mult, marcos };
 }
 
-function isSelected(row, col) {
-  if (selectedTile === null) {
-    return false;
-  }
-  return selectedTile.row === row && selectedTile.col === col;
-}
+export const pontosDaJogada = (pecas, combo, mult) =>
+  Math.round(pecas * PONTOS_POR_PECA * combo * mult);
 
-function isInList(list, row, col) {
-  for (const position of list) {
-    if (position.row === row && position.col === col) {
-      return true;
-    }
-  }
-  return false;
-}
+export const faixaDe = (pontos) =>
+  FAIXAS.find(([limite]) => pontos < limite)[1];
 
-function addToList(list, row, col) {
-  if (!isInList(list, row, col)) {
-    list.push({ row: row, col: col });
-  }
-}
-
-function areNeighbors(first, second) {
-  const rowDistance = Math.abs(first.row - second.row);
-  const colDistance = Math.abs(first.col - second.col);
-  return rowDistance + colDistance === 1;
-}
+export const calcularGanho = (aposta, pontos) =>
+  Math.floor(aposta * faixaDe(pontos));

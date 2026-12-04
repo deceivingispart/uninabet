@@ -1,57 +1,44 @@
-let board = []; // board[row][col]
-let score = 0;
-let selectedTile = null;
-let isBusy = false;
+// Montar e alterar o tabuleiro (matriz tabuleiro[linha][coluna]).
+import { TAMANHO, CAVEIRA, CAVEIRAS } from "./config.js";
+import { acharMatches } from "./matches.js";
+import { sortearSimbolo, posicao } from "./utils.js";
 
-function fillBoard() {
-  board = [];
+// devolve um tabuleiro novo que já não começa com matches
+export function preencher() {
+  let tabuleiro;
+  do {
+    tabuleiro = Array.from({ length: TAMANHO }, () =>
+      Array.from({ length: TAMANHO }, sortearSimbolo),
+    );
+  } while (acharMatches(tabuleiro).size > 0);
+  return tabuleiro;
+}
 
-  for (let row = 0; row < ROWS; row++) {
-    const line = [];
+export function trocarPecas(tabuleiro, a, b) {
+  [tabuleiro[a.linha][a.coluna], tabuleiro[b.linha][b.coluna]] = [
+    tabuleiro[b.linha][b.coluna],
+    tabuleiro[a.linha][a.coluna],
+  ];
+}
 
-    for (let col = 0; col < COLS; col++) {
-      line.push(randomSymbol());
-    }
-
-    board.push(line);
+// tira as peças e faz o resto cair (completa o topo com peças novas, nunca caveira)
+export function removerECair(tabuleiro, remover) {
+  for (const k of remover) {
+    const [linha, coluna] = posicao(k);
+    tabuleiro[linha][coluna] = null;
+  }
+  for (let coluna = 0; coluna < TAMANHO; coluna++) {
+    const resto = tabuleiro.map((linha) => linha[coluna]).filter(Boolean);
+    while (resto.length < TAMANHO) resto.unshift(sortearSimbolo());
+    resto.forEach((simbolo, linha) => (tabuleiro[linha][coluna] = simbolo));
   }
 }
 
-function removeMatches(matches) {
-  for (const position of matches) {
-    board[position.row][position.col] = null;
-  }
-}
-
-// Pega as peças que sobraram na coluna, empilha embaixo
-// e completa o topo com peças novas
-function dropColumn(col) {
-  const remaining = [];
-
-  for (let row = ROWS - 1; row >= 0; row--) {
-    if (board[row][col] !== null) {
-      remaining.push(board[row][col]);
-    }
-  }
-
-  while (remaining.length < ROWS) {
-    remaining.push(randomSymbol());
-  }
-
-  for (let i = 0; i < ROWS; i++) {
-    const row = ROWS - 1 - i;
-    board[row][col] = remaining[i];
-  }
-}
-
-function applyGravity() {
-  for (let col = 0; col < COLS; col++) {
-    dropColumn(col);
-  }
-}
-
-function swapTiles(first, second) {
-  const temp = board[first.row][first.col];
-  board[first.row][first.col] = board[second.row][second.col];
-  board[second.row][second.col] = temp;
+// depois de uma jogada válida, pode surgir uma caveira num lugar aleatório
+export function sortearCaveira(tabuleiro) {
+  const atuais = tabuleiro.flat().filter((s) => s === CAVEIRA).length;
+  if (atuais >= CAVEIRAS.max || Math.random() > CAVEIRAS.chance) return;
+  tabuleiro[Math.floor(Math.random() * TAMANHO)][
+    Math.floor(Math.random() * TAMANHO)
+  ] = CAVEIRA;
 }
