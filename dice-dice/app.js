@@ -42,7 +42,7 @@ async function iniciarJogo() {
 
     telaLogin.classList.add("oculto");
     telaJogo.classList.remove("oculto");
-    mensagemResultado.innerText = "Carregando seu saldo...";
+    mensagemResultado.innerText = "Carregando suas fichas...";
 
     try {
         const saldo = await getValor();
@@ -170,13 +170,13 @@ async function jogarRodada() {
             mensagemResultado.className = "mensagem-resultado mensagem-vitoria";
             mensagemResultado.innerText =
                 "Deu " + numeroSorteado + " (" + tipoDoNumeroSorteado.toUpperCase() +
-                "). Você ganhou R$ " + premio + "!";
+                "). Você ganhou " + premio + "fichas";
         } else {
             exibicaoDado.className = "exibicao-dado dado-derrota";
             mensagemResultado.className = "mensagem-resultado mensagem-derrota";
             mensagemResultado.innerText =
                 "Deu " + numeroSorteado + " (" + tipoDoNumeroSorteado.toUpperCase() +
-                "). Você perdeu R$ " + valorDaAposta + "!";
+                "). Você perdeu " + valorDaAposta + " fichas";
         }
 
         if (saldoJogador === 0) {
@@ -196,7 +196,7 @@ async function jogarRodada() {
 }
 
 function encerrarJogo() {
-    mensagemResultado.innerText = "Acabou o saldo! Fim de jogo.";
+    mensagemResultado.innerText = "Acabou as fichas! Fim de jogo.";
     botaoJogar.disabled = true;
     botaoReiniciar.classList.remove("oculto");
 }
