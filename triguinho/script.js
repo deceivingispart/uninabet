@@ -1,217 +1,366 @@
 import { getValor, addValor, removeValor, estaLogado } from "../fichas.js";
 
-// ---------------------------------------------------------------
-// CONFIGURAÇÃO  (é aqui que você muda as regras do jogo)
-// ---------------------------------------------------------------
-const APOSTAS = [1, 2, 5, 10, 20, 50, 100]; // valores de aposta disponíveis (botões − e +)
-const APOSTA_INICIAL = 10; // precisa ser um dos valores acima
-const MULT_PERSONAGEM = 3; // linha de 3 personagens iguais paga aposta x 3
-const MULT_TRIGUINHO = 15; // linha de 3 triguinhos paga aposta x 15
 
-// Para onde mandar quem não está logado (a página inicial tem o login)
+// CONFIGURAÇÃO
+
+const APOSTAS = [1, 2, 5, 10, 20, 50, 100];
+const APOSTA_INICIAL = 10;
+const APOSTA_MINIMA = APOSTAS[0];
+
+const MULTIPLICADOR_PERSONAGEM = 3;
+const MULTIPLICADOR_TRIGUINHO = 15;
+
+const INTERVALO_TROCA_SIMBOLO = 70;
+const DURACAO_BASE_GIRO = 800;
+const ATRASO_POR_COLUNA = 450;
+const ATRASO_POR_LINHA = 100;
+
 const URL_INICIO = "../index.html";
 
-// ---------------------------------------------------------------
-// SÍMBOLOS (imagens da pasta "imagens/")
-// ---------------------------------------------------------------
-const imagens = [
-  "imagens/personagem1.png",
-  "imagens/personagem2.png",
-  "imagens/personagem3.png",
-  "imagens/personagem4.png",
-];
-const IMAGEM_TRIGUINHO = "imagens/triguinho.png"; // símbolo especial (jackpot)
 
-// Cria a tag <img>; se o arquivo não existir, mostra um emoji no lugar.
-function comImagem(src, emoji) {
-  return `<img src="${src}" alt="" onerror="this.outerHTML='${emoji}'">`;
-}
+// SÍMBOLOS E GRADE
 
-const symbols = [
-  ...imagens.map((src) => comImagem(src, "❓")),
-  comImagem(IMAGEM_TRIGUINHO, "🌾"),
-];
-const TRIGUINHO = symbols.length - 1;
+const SIMBOLO_TRIGUINHO = { imagem: "imagens/triguinho.png", emoji: "🌾" };
 
-// Posições da grade 3x3:  0 1 2 / 3 4 5 / 6 7 8
-const LINHAS = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8], // horizontais
-  [0, 3, 6], [1, 4, 7], [2, 5, 8], // verticais
-  [0, 4, 8], [2, 4, 6],            // diagonais
+const SIMBOLOS = [
+  { imagem: "imagens/personagem1.png", emoji: "❓" },
+  { imagem: "imagens/personagem2.png", emoji: "❓" },
+  { imagem: "imagens/personagem3.png", emoji: "❓" },
+  { imagem: "imagens/personagem4.png", emoji: "❓" },
+  SIMBOLO_TRIGUINHO,
 ];
 
-// ---------------------------------------------------------------
-// ELEMENTOS
-// ---------------------------------------------------------------
-const $ = (id) => document.getElementById(id);
-const grade = $("reels"), msg = $("msg"), btn = $("btn"),
-  saldoEl = $("saldo"), apostaEl = $("aposta"),
-  menos = $("menos"), mais = $("mais"), info = $("info");
+const TAMANHO_GRADE = 3;
+const TOTAL_ROLOS = TAMANHO_GRADE * TAMANHO_GRADE;
 
-for (let i = 0; i < 9; i++) grade.innerHTML += '<div class="reel"></div>';
-const reels = [...grade.children];
+const LINHAS_PREMIADAS = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6],
+];
 
-const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-// ---------------------------------------------------------------
-// ESTADO
-// ---------------------------------------------------------------
-let saldo = 0;
-let idx = Math.max(0, APOSTAS.indexOf(APOSTA_INICIAL));
-let girando = false;
-let pronto = false; // vira true quando o saldo do banco foi carregado
+// MENSAGENS
 
-const aposta = () => APOSTAS[idx];
-
-function atualiza() {
-  // se o saldo não cobre a aposta atual, baixa para a maior aposta possível
-  while (idx > 0 && APOSTAS[idx] > saldo) idx--;
-  saldoEl.textContent = reais(saldo);
-  apostaEl.textContent = reais(aposta());
-  menos.disabled = girando || !pronto || idx === 0;
-  mais.disabled = girando || !pronto || idx === APOSTAS.length - 1 || APOSTAS[idx + 1] > saldo;
-  btn.disabled = girando || !pronto || saldo < APOSTAS[0];
-  info.innerHTML =
-    `Linha na horizontal, vertical ou diagonal:<br>` +
-    `3 personagens iguais = <b>${reais(aposta() * MULT_PERSONAGEM)}</b> · ` +
-    `3 triguinhos = <b>${reais(aposta() * MULT_TRIGUINHO)}</b>`;
-}
-
-// ---------------------------------------------------------------
-// CARREGAMENTO DO SALDO
-// ---------------------------------------------------------------
-async function iniciarJogo() {
-  // Sem login, volta para a página inicial (onde fica o login)
-  if (!estaLogado()) {
-    window.location.href = URL_INICIO;
-    return;
-  }
-
-  msg.textContent = "Carregando seu saldo...";
-
-  try {
-    const valor = await getValor();
-    if (valor === null) {
-      window.location.href = URL_INICIO;
-      return;
-    }
-    saldo = valor;
-    pronto = true;
-    msg.textContent = saldo < APOSTAS[0] ? "Sem saldo! 😅" : "Boa sorte!";
-    atualiza();
-  } catch (erro) {
-    console.error("Erro ao carregar saldo:", erro);
-    msg.textContent = "Erro ao carregar sua conta. Atualize a página.";
-  }
-}
-
-// Mantém o saldo sincronizado quando a biblioteca avisa que mudou.
-window.addEventListener("fichas:mudou", (evento) => {
-  saldo = evento.detail;
-  atualiza();
-});
-
-// ---------------------------------------------------------------
-// JOGO
-// ---------------------------------------------------------------
-menos.onclick = () => { if (idx > 0) idx--; atualiza(); };
-mais.onclick = () => { if (idx < APOSTAS.length - 1 && APOSTAS[idx + 1] <= saldo) idx++; atualiza(); };
-
-const rnd = () => Math.floor(Math.random() * symbols.length);
-const show = (i, s) => { reels[i].innerHTML = symbols[s]; };
-reels.forEach((_, i) => show(i, i % symbols.length));
-atualiza();
-
-btn.onclick = async () => {
-  if (!estaLogado() || !pronto || girando) return;
-
-  const valor = aposta();
-  if (saldo < valor) {
-    msg.textContent = "Sem saldo! 😅";
-    return;
-  }
-
-  girando = true;
-  atualiza();
-
-  try {
-    // A cobrança acontece ANTES do giro. Se falhar, a rodada não começa.
-    const novoSaldo = await removeValor(valor);
-    if (novoSaldo === null) {
-      msg.textContent = "Não foi possível cobrar a aposta. Tente novamente.";
-      girando = false;
-      atualiza();
-      return;
-    }
-    saldo = novoSaldo;
-  } catch (erro) {
-    console.error("Erro ao cobrar a aposta:", erro);
-    msg.textContent = "Erro ao processar a aposta. Atualize a página.";
-    girando = false;
-    atualiza();
-    return;
-  }
-
-  atualiza();
-  msg.textContent = "Girando...";
-  reels.forEach((r) => r.classList.remove("win"));
-
-  const result = Array.from({ length: 9 }, rnd);
-  let parados = 0;
-  reels.forEach((r, i) => {
-    r.classList.add("spin");
-    const t = setInterval(() => show(i, rnd()), 70);
-    const coluna = i % 3, linha = Math.floor(i / 3);
-    setTimeout(() => {
-      clearInterval(t);
-      show(i, result[i]);
-      r.classList.remove("spin");
-      if (++parados === 9) fim(result, valor);
-    }, 800 + coluna * 450 + linha * 100);
-  });
+const MENSAGENS = {
+  carregando: "Carregando seu saldo...",
+  boaSorte: "Boa sorte!",
+  girando: "Girando...",
+  semSaldo: "Sem saldo! 😅",
+  derrota: "Não foi dessa vez...",
+  derrotaSemSaldo: "Não foi dessa vez... e o saldo acabou! 😅",
+  erroCarregamento: "Erro ao carregar sua conta. Atualize a página.",
+  cobrancaRecusada: "Não foi possível cobrar a aposta. Tente novamente.",
+  erroCobranca: "Erro ao processar a aposta. Atualize a página.",
+  erroPremio: "Você ganhou, mas não foi possível creditar o prêmio. Fale com o suporte.",
 };
 
-async function fim(res, valor) {
-  let ganho = 0, bingos = 0, jackpot = false;
-  LINHAS.forEach((l) => {
-    const [a, b, c] = l.map((i) => res[i]);
-    if (a === b && b === c) {
-      bingos++;
-      ganho += valor * (a === TRIGUINHO ? MULT_TRIGUINHO : MULT_PERSONAGEM);
-      if (a === TRIGUINHO) jackpot = true;
-      l.forEach((i) => reels[i].classList.add("win"));
-    }
-  });
 
-  let erroPremio = false;
-  if (ganho > 0) {
-    try {
-      const saldoComPremio = await addValor(ganho);
-      if (saldoComPremio === null) erroPremio = true;
-      else saldo = saldoComPremio;
-    } catch (erro) {
-      console.error("Erro ao creditar o prêmio:", erro);
-      erroPremio = true;
-    }
+// ELEMENTOS DA PÁGINA
+
+const buscarElemento = (id) => document.getElementById(id);
+
+const elementos = {
+  grade: buscarElemento("reels"),
+  mensagem: buscarElemento("msg"),
+  botaoGirar: buscarElemento("btn"),
+  botaoDiminuir: buscarElemento("menos"),
+  botaoAumentar: buscarElemento("mais"),
+  saldo: buscarElemento("saldo"),
+  aposta: buscarElemento("aposta"),
+  premios: buscarElemento("info"),
+};
+
+function criarRolo() {
+  const rolo = document.createElement("div");
+  rolo.className = "reel";
+  elementos.grade.appendChild(rolo);
+  return rolo;
+}
+
+const rolos = Array.from({ length: TOTAL_ROLOS }, criarRolo);
+
+
+// ESTADO
+
+const estado = {
+  saldo: 0,
+  indiceAposta: Math.max(0, APOSTAS.indexOf(APOSTA_INICIAL)),
+  girando: false,
+  saldoCarregado: false,
+};
+
+const apostaAtual = () => APOSTAS[estado.indiceAposta];
+const temSaldoMinimo = () => estado.saldo >= APOSTA_MINIMA;
+const podeInteragir = () => estado.saldoCarregado && !estado.girando;
+
+function podeAumentarAposta() {
+  const proximaAposta = APOSTAS[estado.indiceAposta + 1];
+  return proximaAposta !== undefined && proximaAposta <= estado.saldo;
+}
+
+function ajustarApostaAoSaldo() {
+  while (estado.indiceAposta > 0 && apostaAtual() > estado.saldo) {
+    estado.indiceAposta--;
   }
+}
 
-  girando = false;
-  atualiza();
 
-  if (erroPremio) {
-    msg.textContent = "Você ganhou, mas não foi possível creditar o prêmio. Fale com o suporte.";
+// INTERFACE
+
+const formatarReais = (valor) =>
+  valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+function mostrarSimbolo(rolo, indiceSimbolo) {
+  const { imagem, emoji } = SIMBOLOS[indiceSimbolo];
+  rolo.innerHTML = `<img src="${imagem}" alt="" onerror="this.outerHTML='${emoji}'">`;
+}
+
+function mostrarMensagem(texto) {
+  elementos.mensagem.textContent = texto;
+}
+
+function atualizarBotoes() {
+  const bloqueado = !podeInteragir();
+  elementos.botaoDiminuir.disabled = bloqueado || estado.indiceAposta === 0;
+  elementos.botaoAumentar.disabled = bloqueado || !podeAumentarAposta();
+  elementos.botaoGirar.disabled = bloqueado || !temSaldoMinimo();
+}
+
+function atualizarTabelaDePremios() {
+  const premioPersonagem = formatarReais(apostaAtual() * MULTIPLICADOR_PERSONAGEM);
+  const premioTriguinho = formatarReais(apostaAtual() * MULTIPLICADOR_TRIGUINHO);
+
+  elementos.premios.innerHTML =
+    `Linha na horizontal, vertical ou diagonal:<br>` +
+    `3 personagens iguais = <b>${premioPersonagem}</b> · ` +
+    `3 triguinhos = <b>${premioTriguinho}</b>`;
+}
+
+function atualizarInterface() {
+  if (estado.saldoCarregado) ajustarApostaAoSaldo();
+
+  elementos.saldo.textContent = formatarReais(estado.saldo);
+  elementos.aposta.textContent = formatarReais(apostaAtual());
+  atualizarBotoes();
+  atualizarTabelaDePremios();
+}
+
+function destacarLinhas(linhas) {
+  linhas.flat().forEach((posicao) => rolos[posicao].classList.add("win"));
+}
+
+function limparDestaques() {
+  rolos.forEach((rolo) => rolo.classList.remove("win"));
+}
+
+
+// ANIMAÇÃO
+
+const sortearSimbolo = () => Math.floor(Math.random() * SIMBOLOS.length);
+
+function calcularDuracaoGiro(posicao) {
+  const coluna = posicao % TAMANHO_GRADE;
+  const linha = Math.floor(posicao / TAMANHO_GRADE);
+  return DURACAO_BASE_GIRO + coluna * ATRASO_POR_COLUNA + linha * ATRASO_POR_LINHA;
+}
+
+function girarRolo(rolo, posicao, simboloFinal) {
+  return new Promise((resolver) => {
+    rolo.classList.add("spin");
+    const animacao = setInterval(
+      () => mostrarSimbolo(rolo, sortearSimbolo()),
+      INTERVALO_TROCA_SIMBOLO,
+    );
+
+    setTimeout(() => {
+      clearInterval(animacao);
+      mostrarSimbolo(rolo, simboloFinal);
+      rolo.classList.remove("spin");
+      resolver();
+    }, calcularDuracaoGiro(posicao));
+  });
+}
+
+function girarRolos(resultado) {
+  return Promise.all(
+    rolos.map((rolo, posicao) => girarRolo(rolo, posicao, resultado[posicao])),
+  );
+}
+
+
+// REGRAS DO JOGO
+
+const sortearResultado = () => Array.from({ length: TOTAL_ROLOS }, sortearSimbolo);
+
+const ehTriguinho = (indiceSimbolo) => SIMBOLOS[indiceSimbolo] === SIMBOLO_TRIGUINHO;
+
+function linhaTemSimbolosIguais(resultado, [primeira, ...demais]) {
+  return demais.every((posicao) => resultado[posicao] === resultado[primeira]);
+}
+
+function avaliarResultado(resultado, valorApostado) {
+  const linhasVencedoras = LINHAS_PREMIADAS.filter((linha) =>
+    linhaTemSimbolosIguais(resultado, linha),
+  );
+
+  const premio = linhasVencedoras.reduce((total, [primeira]) => {
+    const multiplicador = ehTriguinho(resultado[primeira])
+      ? MULTIPLICADOR_TRIGUINHO
+      : MULTIPLICADOR_PERSONAGEM;
+    return total + valorApostado * multiplicador;
+  }, 0);
+
+  const jackpot = linhasVencedoras.some(([primeira]) => ehTriguinho(resultado[primeira]));
+
+  return { premio, linhasVencedoras, jackpot };
+}
+
+function montarMensagemFinal({ premio, linhasVencedoras, jackpot }) {
+  const quantidade = linhasVencedoras.length;
+
+  if (jackpot) return `🌾 JACKPOT DO TRIGUINHO! +${formatarReais(premio)} 🌾`;
+  if (quantidade > 1) return `BINGO x${quantidade}! +${formatarReais(premio)}`;
+  if (quantidade === 1) return `BINGO! +${formatarReais(premio)}`;
+  return temSaldoMinimo() ? MENSAGENS.derrota : MENSAGENS.derrotaSemSaldo;
+}
+
+
+// TRANSAÇÕES
+
+async function cobrarAposta(valor) {
+  try {
+    const novoSaldo = await removeValor(valor);
+    if (novoSaldo === null) {
+      mostrarMensagem(MENSAGENS.cobrancaRecusada);
+      return false;
+    }
+    estado.saldo = novoSaldo;
+    return true;
+  } catch (erro) {
+    console.error("Erro ao cobrar a aposta:", erro);
+    mostrarMensagem(MENSAGENS.erroCobranca);
+    return false;
+  }
+}
+
+async function creditarPremio(premio) {
+  if (premio <= 0) return true;
+
+  try {
+    const novoSaldo = await addValor(premio);
+    if (novoSaldo === null) return false;
+    estado.saldo = novoSaldo;
+    return true;
+  } catch (erro) {
+    console.error("Erro ao creditar o prêmio:", erro);
+    return false;
+  }
+}
+
+
+// AÇÕES DO JOGADOR
+
+function diminuirAposta() {
+  if (estado.indiceAposta > 0) estado.indiceAposta--;
+  atualizarInterface();
+}
+
+function aumentarAposta() {
+  if (podeAumentarAposta()) estado.indiceAposta++;
+  atualizarInterface();
+}
+
+function definirGirando(girando) {
+  estado.girando = girando;
+  atualizarInterface();
+}
+
+async function finalizarRodada(resultado, valorApostado) {
+  const avaliacao = avaliarResultado(resultado, valorApostado);
+  destacarLinhas(avaliacao.linhasVencedoras);
+
+  const premioCreditado = await creditarPremio(avaliacao.premio);
+  definirGirando(false);
+
+  mostrarMensagem(
+    premioCreditado ? montarMensagemFinal(avaliacao) : MENSAGENS.erroPremio,
+  );
+}
+
+async function jogarRodada() {
+  if (!estaLogado() || !podeInteragir()) return;
+
+  const valorApostado = apostaAtual();
+  if (estado.saldo < valorApostado) {
+    mostrarMensagem(MENSAGENS.semSaldo);
     return;
   }
 
-  msg.textContent = jackpot
-    ? `🌾 JACKPOT DO TRIGUINHO! +${reais(ganho)} 🌾`
-    : bingos > 1
-      ? `BINGO x${bingos}! +${reais(ganho)}`
-      : bingos === 1
-        ? `BINGO! +${reais(ganho)}`
-        : saldo < APOSTAS[0]
-          ? "Não foi dessa vez... e o saldo acabou! 😅"
-          : "Não foi dessa vez...";
+  definirGirando(true);
+
+  const apostaCobrada = await cobrarAposta(valorApostado);
+  if (!apostaCobrada) {
+    definirGirando(false);
+    return;
+  }
+
+  atualizarInterface();
+  mostrarMensagem(MENSAGENS.girando);
+  limparDestaques();
+
+  const resultado = sortearResultado();
+  await girarRolos(resultado);
+  await finalizarRodada(resultado, valorApostado);
+}
+
+
+// INICIALIZAÇÃO DO JOGO
+
+function irParaInicio() {
+  window.location.href = URL_INICIO;
+}
+
+async function carregarSaldo() {
+  if (!estaLogado()) {
+    irParaInicio();
+    return;
+  }
+
+  mostrarMensagem(MENSAGENS.carregando);
+
+  try {
+    const saldo = await getValor();
+    if (saldo === null) {
+      irParaInicio();
+      return;
+    }
+    estado.saldo = saldo;
+    estado.saldoCarregado = true;
+    mostrarMensagem(temSaldoMinimo() ? MENSAGENS.boaSorte : MENSAGENS.semSaldo);
+    atualizarInterface();
+  } catch (erro) {
+    console.error("Erro ao carregar saldo:", erro);
+    mostrarMensagem(MENSAGENS.erroCarregamento);
+  }
+}
+
+function registrarEventos() {
+  elementos.botaoDiminuir.addEventListener("click", diminuirAposta);
+  elementos.botaoAumentar.addEventListener("click", aumentarAposta);
+  elementos.botaoGirar.addEventListener("click", jogarRodada);
+
+  window.addEventListener("fichas:mudou", (evento) => {
+    estado.saldo = evento.detail;
+    atualizarInterface();
+  });
+}
+
+function iniciarJogo() {
+  rolos.forEach((rolo, posicao) => mostrarSimbolo(rolo, posicao % SIMBOLOS.length));
+  registrarEventos();
+  atualizarInterface();
+  carregarSaldo();
 }
 
 iniciarJogo();
