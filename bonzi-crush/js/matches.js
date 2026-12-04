@@ -1,46 +1,48 @@
-function findHorizontalMatches(matches) {
-  for (let row = 0; row < ROWS; row++) {
-    for (let col = 0; col < COLS - 2; col++) {
-      const first = board[row][col];
-      const second = board[row][col + 1];
-      const third = board[row][col + 2];
+// Achar matches e caveiras atingidas. Só lê o tabuleiro, nunca altera.
+import { TAMANHO, CAVEIRA } from "./config.js";
+import { chave, posicao } from "./utils.js";
 
-      if (first === null) {
-        continue;
+export function acharMatches(tabuleiro) {
+  const matches = new Set();
+  for (let linha = 0; linha < TAMANHO; linha++) {
+    for (let coluna = 0; coluna < TAMANHO; coluna++) {
+      const simbolo = tabuleiro[linha][coluna];
+      if (simbolo === CAVEIRA) continue;
+
+      if (
+        coluna < TAMANHO - 2 &&
+        tabuleiro[linha][coluna + 1] === simbolo &&
+        tabuleiro[linha][coluna + 2] === simbolo
+      ) {
+        [0, 1, 2].forEach((i) => matches.add(chave(linha, coluna + i)));
       }
-
-      if (first === second && first === third) {
-        addToList(matches, row, col);
-        addToList(matches, row, col + 1);
-        addToList(matches, row, col + 2);
-      }
-    }
-  }
-}
-
-function findVerticalMatches(matches) {
-  for (let row = 0; row < ROWS - 2; row++) {
-    for (let col = 0; col < COLS; col++) {
-      const first = board[row][col];
-      const second = board[row + 1][col];
-      const third = board[row + 2][col];
-
-      if (first === null) {
-        continue;
-      }
-
-      if (first === second && first === third) {
-        addToList(matches, row, col);
-        addToList(matches, row + 1, col);
-        addToList(matches, row + 2, col);
+      if (
+        linha < TAMANHO - 2 &&
+        tabuleiro[linha + 1][coluna] === simbolo &&
+        tabuleiro[linha + 2][coluna] === simbolo
+      ) {
+        [0, 1, 2].forEach((i) => matches.add(chave(linha + i, coluna)));
       }
     }
   }
-}
-
-function findMatches() {
-  const matches = [];
-  findHorizontalMatches(matches);
-  findVerticalMatches(matches);
   return matches;
+}
+
+// caveiras encostadas em alguma peça do match
+export function caveirasPerto(tabuleiro, matches) {
+  const caveiras = new Set();
+  for (const k of matches) {
+    const [linha, coluna] = posicao(k);
+    for (const [dLinha, dColuna] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      if (tabuleiro[linha + dLinha]?.[coluna + dColuna] === CAVEIRA) {
+        caveiras.add(chave(linha + dLinha, coluna + dColuna));
+      }
+    }
+  }
+  return caveiras;
 }

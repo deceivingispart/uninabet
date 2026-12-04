@@ -1,76 +1,61 @@
-function createSymbolContent(symbol) {
-  if (isImage(symbol)) {
-    const image = document.createElement("img");
-    image.src = symbol;
-    return image;
-  }
+// Desenha o tabuleiro no DOM e captura os cliques nas peças.
+import { SIMBOLOS } from "./config.js";
+import { $, chave, ehImagem } from "./utils.js";
 
-  const text = document.createElement("span");
-  text.textContent = symbol;
-  return text;
+const tabuleiroEl = $("board");
+
+export function desenharTabuleiro(
+  tabuleiro,
+  { selecionada = null, estourando = new Set() } = {},
+) {
+  tabuleiroEl.replaceChildren(
+    ...tabuleiro.flatMap((fileira, linha) =>
+      fileira.map((simbolo, coluna) => {
+        const peca = document.createElement("div");
+        peca.className = "tile";
+        peca.dataset.linha = linha;
+        peca.dataset.coluna = coluna;
+        if (
+          selecionada &&
+          selecionada.linha === linha &&
+          selecionada.coluna === coluna
+        )
+          peca.classList.add("selected");
+        if (estourando.has(chave(linha, coluna))) peca.classList.add("pop");
+
+        if (ehImagem(simbolo)) {
+          const img = document.createElement("img");
+          img.src = simbolo;
+          img.alt = "";
+          peca.append(img);
+        } else {
+          const span = document.createElement("span");
+          span.textContent = simbolo;
+          peca.append(span);
+        }
+        return peca;
+      }),
+    ),
+  );
 }
 
-function createTileElement(row, col, matches) {
-  const element = document.createElement("div");
-  element.className = "tile";
-
-  const content = createSymbolContent(board[row][col]);
-  element.appendChild(content);
-
-  if (isSelected(row, col)) {
-    element.classList.add("selected");
-  }
-
-  if (isInList(matches, row, col)) {
-    element.classList.add("pop");
-  }
-
-  element.onclick = function () {
-    onTileClick(row, col);
-  };
-
-  return element;
+// um único listener no tabuleiro inteiro (event delegation)
+export function aoClicarPeca(tratar) {
+  tabuleiroEl.addEventListener("click", (evento) => {
+    const peca = evento.target.closest(".tile");
+    if (peca) tratar(Number(peca.dataset.linha), Number(peca.dataset.coluna));
+  });
 }
 
-function render(matches = []) {
-  boardElement.innerHTML = "";
-
-  for (let row = 0; row < ROWS; row++) {
-    for (let col = 0; col < COLS; col++) {
-      const tileElement = createTileElement(row, col, matches);
-      boardElement.appendChild(tileElement);
-    }
-  }
-}
-
-function preloadImages(callback) {
-  const imagePaths = [];
-
-  for (const symbol of SYMBOLS) {
-    if (isImage(symbol)) {
-      imagePaths.push(symbol);
-    }
-  }
-
-  // Se não tem nenhuma imagem, já pode começar
-  if (imagePaths.length === 0) {
-    callback();
-    return;
-  }
-
-  let loaded = 0;
-
-  for (const path of imagePaths) {
-    const image = new Image();
-
-    image.onload = function () {
-      loaded = loaded + 1;
-
-      if (loaded === imagePaths.length) {
-        callback();
-      }
-    };
-
-    image.src = path;
-  }
+export function carregarImagens() {
+  return Promise.all(
+    SIMBOLOS.filter(ehImagem).map(
+      (src) =>
+        new Promise((resolve) => {
+          const img = new Image();
+          img.onload = img.onerror = resolve;
+          img.src = src;
+        }),
+    ),
+  );
 }
