@@ -1,116 +1,123 @@
-1. Desenvolvimento do jogo Triguinho
+# 🎮 Projeto Triguinho 
 
-Objetivo: Desenvolver um jogo de caça-níqueis (slot machine) inspirado na temática do Minecraft, utilizando o nome Triguinho como referência ao personagem do projeto.
+## 1. Desenvolvimento do jogo Triguinho
 
-Requisitos técnicos:
+### Objetivo
+Desenvolver um jogo de caça-níqueis (*Slot Machine*) inspirado na temática de Minecraft, utilizando o trigo como personagem principal, representado pelo nome **Triguinho**.
 
-Utilizar HTML5, CSS3 e JavaScript.
+### Requisitos técnicos
+- Utilizar HTML5, CSS3 e JavaScript.
+- Separar a estrutura do projeto em três arquivos principais:
+  - `index.html`
+  - `style.css`
+  - `script.js`
+- Criar um diretório específico para armazenar as imagens dos personagens.
+- Organizar corretamente os caminhos relativos dos recursos visuais.
+- Manter a estrutura do código simples, modular e de fácil manutenção.
 
-Separar a implementação em três arquivos:
+### Requisitos funcionais
+- Substituir os símbolos tradicionais de caça-níqueis por imagens de monstros do Minecraft.
+- Utilizar o trigo do Minecraft como elemento visual principal, representando o Triguinho.
+- Desenvolver uma interface intuitiva e funcional.
+- Garantir a correta exibição dos elementos gráficos.
 
-index.html
+---
 
-style.css
+## 2. Implementação da mecânica de jogo 3x3
 
-script.js
+### Objetivo
+Evoluir a mecânica inicial do Triguinho para um sistema de rolagem composto por nove posições, organizadas em uma matriz de três linhas por três colunas.
 
-Criar uma pasta específica para armazenar as imagens dos personagens.
+### Requisitos funcionais
+- Implementar uma matriz de símbolos no formato 3x3.
+- Desenvolver a lógica de identificação de combinações vencedoras.
+- Reconhecer combinações nas seguintes direções:
+  - Horizontal.
+  - Vertical.
+  - Diagonal.
+- Implementar um sistema de validação das combinações identificadas.
+- Calcular e disponibilizar premiações de acordo com as combinações vencedoras.
+- Corrigir possíveis inconsistências na lógica de execução e validação do jogo.
 
-Garantir que os caminhos dos recursos visuais estejam corretamente configurados.
+### Interface e gerenciamento de saldo
+- Substituir a nomenclatura de créditos por valores monetários em reais (R$).
+- Definir o saldo inicial em **R$ 100,00**.
+- Implementar controles para aumentar e diminuir o valor das apostas.
+- Centralizar as configurações de saldo inicial, limites e valores de aposta.
+- Garantir que as operações de aposta e premiação respeitem as regras de saldo disponíveis.
 
-Requisitos funcionais:
+---
 
-Substituir os símbolos tradicionais de caça-níqueis por imagens de monstros do Minecraft.
+## 3. Integração com a plataforma principal
 
-Utilizar o trigo do Minecraft como personagem principal, representando o Triguinho.
+### Objetivo
+Preparar o Triguinho para funcionar como um dos jogos disponíveis na plataforma principal, preservando a identidade visual e a arquitetura existente.
 
-Desenvolver uma interface simples, funcional e de fácil manutenção.
+### Requisitos funcionais
+- Implementar um botão de retorno à página principal.
+- Preservar a identidade visual da plataforma.
+- Manter a consistência da navegação entre as páginas.
+- Preparar a estrutura do jogo para integração com o banco de dados já utilizado pelo projeto principal.
+
+### Requisitos técnicos
+- Analisar a estrutura atual de persistência de dados da plataforma.
+- Identificar os mecanismos existentes de comunicação com o banco de dados.
+- Avaliar a reutilização de serviços, funções e componentes já implementados.
+- Evitar a duplicação de estruturas e regras de negócio.
+- Identificar os scripts, bibliotecas e dependências necessários para a integração.
+
+### Diretrizes de integração
+A integração deverá respeitar a arquitetura existente da plataforma, considerando:
+
+- Autenticação e autorização de usuários.
+- Persistência de dados.
+- Gerenciamento de saldo.
+- Comunicação entre o jogo e os serviços da aplicação.
+- Validação e consistência das operações financeiras.
+
+**Observação:** O gerenciamento de saldo deverá ser realizado por mecanismos confiáveis no backend, evitando que alterações realizadas exclusivamente no JavaScript do cliente sejam consideradas operações válidas.
+
+---
+
+## 4. Implementação das telas de autenticação
+
+### Objetivo
+Desenvolver as interfaces de login e cadastro da plataforma, mantendo a identidade visual do projeto de referência.
+
+### Referência visual
+[Uninabet — Projeto de referência](https://deceivingispart.github.io/uninabet/)
+
+### Requisitos funcionais
+
+#### Tela de login
+- Implementar um campo para nome de usuário.
+- Implementar um campo para senha.
+- Disponibilizar navegação para a tela de cadastro.
+- Manter o favicon original do projeto.
+
+#### Tela de cadastro
+- Implementar um campo para nome de usuário.
+- Implementar um campo para senha.
+- Implementar um campo para data de nascimento.
+- Disponibilizar uma opção de confirmação dos termos de uso.
+- Garantir navegação para a tela de login.
+
+### Requisitos técnicos
+- Utilizar a identidade visual do site de referência.
+- Reproduzir cores, componentes, estilos e elementos visuais de maneira consistente.
+- Preservar o favicon original.
+- Organizar os arquivos e componentes por responsabilidade.
+- Evitar duplicação de código entre as interfaces.
+- Implementar validações adequadas para os campos de entrada.
+
+---
 
 
-2. Implementação da mecânica de jogo 3x3
 
-Objetivo: Evoluir a mecânica inicial do Triguinho para um sistema de rolagem com nove posições, organizadas em uma matriz 3x3.
+## 🎯 Considerações finais
 
-Requisitos funcionais:
+O projeto tem como finalidade desenvolver uma experiência integrada, combinando mecânicas de jogos, interfaces de autenticação e integração com uma plataforma web existente.
 
-Organizar os símbolos em três linhas e três colunas.
+A prioridade é manter uma base de código organizada, reutilizável e de fácil manutenção, seguindo princípios de **Clean Code** e boas práticas de Engenharia de Software.
 
-Implementar combinações vencedoras nos seguintes sentidos:
-
-Horizontal.
-
-Vertical.
-
-Diagonal.
-
-Permitir que o jogador obtenha premiações conforme as combinações identificadas.
-
-Implementar validação das combinações vencedoras.
-
-Corrigir possíveis inconsistências na lógica de funcionamento.
-
-Interface e economia do jogo:
-
-Substituir a nomenclatura de créditos por valores monetários em reais (R$).
-
-Definir um saldo inicial de R$ 100,00.
-
-Disponibilizar controles para aumentar e diminuir o valor da aposta.
-
-Permitir a configuração centralizada do saldo inicial e dos valores de aposta.
-
-
-3. Integração com a plataforma principal
-
-Objetivo: Preparar o Triguinho para funcionar como um dos jogos disponíveis dentro da plataforma principal.
-
-Requisitos funcionais:
-
-Implementar um botão para retornar à página principal.
-
-Preservar a identidade visual e a navegação da plataforma.
-
-Preparar a estrutura para integração com o sistema de banco de dados já utilizado pelo site principal.
-
-Requisitos técnicos:
-
-Avaliar a estrutura atual de persistência de dados da plataforma.
-
-Identificar os mecanismos de integração entre o jogo e o banco de dados.
-
-Planejar a reutilização dos serviços existentes, evitando duplicação de estruturas.
-
-Identificar quais scripts, bibliotecas e dependências são necessários para a integração.
-
-Observação: A integração com o banco de dados deverá respeitar a arquitetura existente da plataforma, incluindo as regras de autenticação, persistência e gerenciamento de saldo.
-
-
-4. Implementação das telas de autenticação
-
-Objetivo: Desenvolver as interfaces de login e cadastro da plataforma, mantendo a identidade visual do projeto de referência.
-
-Requisitos funcionais:
-
-Criar uma tela de login contendo os campos de usuário e senha.
-
-Criar uma tela de cadastro contendo:
-
-Nome de usuário.
-
-Senha.
-
-Data de nascimento.
-
-Confirmação dos termos de uso da plataforma.
-
-Manter o favicon original do projeto.
-
-Garantir navegação entre as telas de login e cadastro.
-
-Requisitos técnicos:
-
-Utilizar a identidade visual do site de referência: https://deceivingispart.github.io/uninabet/
-
-Reproduzir cores, componentes, estilos e elementos visuais de maneira consistente.
-
-Manter o código organizado e separado por responsabilidades.
+O desenvolvimento deverá preservar a compatibilidade com a arquitetura existente, permitindo a evolução contínua do projeto.
