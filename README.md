@@ -1,3 +1,62 @@
+# 🎰 Uninabet — Aposte Seu Diploma
+
+![GitHub Pages](https://img.shields.io/badge/hospedagem-GitHub%20Pages-222?logo=github)
+![GitHub Actions](https://img.shields.io/badge/deploy-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+![Supabase](https://img.shields.io/badge/banco-Supabase-3ECF8E?logo=supabase&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-puro-F7DF1E?logo=javascript&logoColor=black)
+
+## 🧰 O que é usado no projeto
+
+- **GitHub Pages** — hospedagem do site (páginas estáticas)
+- **GitHub Actions** — workflow de deploy (`.github/workflows/deploy.yml`) que publica o site no Pages a cada merge na `main`
+- **Pull Requests** — todo código novo entrou via PR, com revisão e merge pelo dono do repositório
+- **Supabase** — banco de dados para login/cadastro e saldo de fichas
+- **HTML, CSS e JavaScript puro** — sem framework, sem build
+- **IA como apoio** — os prompts usados por cada integrante ficam na pasta [`prompts/`](./prompts)
+
+## 🎲 O que é o site
+
+A Uninabet é um trabalho de faculdade com tema de cassino. O usuário cria uma conta, ganha **fichas virtuais** e usa essas fichas para apostar nos jogos criados pela equipe. Não existe dinheiro de verdade envolvido, é só uma brincadeira acadêmica.
+
+Jogos disponíveis:
+
+| Jogo | Descrição |
+|------|-----------|
+| **Triguinho** | Caça-níquel com rolos em grade e animações de vitória |
+| **Dice And Dice** | Jogo de dados com aposta |
+| **Bonzi Crush** | Candy Crush com aposta de fichas |
+
+O arquivo `fichas.js`, na raiz, funciona como uma pequena "lib" compartilhada: qualquer jogo importa dele as funções de saldo (`getValor`, `addValor`, `removeValor`, `estaLogado`) sem precisar mexer no banco diretamente.
+
+## 🛠️ Como foi o processo
+
+1. **Base do projeto (06/11):** repositório criado, pasta `prompts/` e primeiro PR com o arquivo de prompt.
+2. **Página principal e deploy (10/11):** `index.html` com os links para os jogos e o workflow do GitHub Actions para publicar no GitHub Pages.
+3. **Jogos (11–12/11):** cada integrante desenvolveu o seu jogo em uma pasta separada, em branches próprias, abrindo PR para a `main`. O Dice And Dice foi refeito do zero para ficar mais organizado, e o Bonzi Crush ganhou uma UI mais caprichada.
+4. **Login (17–18/11):** tela de login/cadastro e integração com o banco de dados Supabase.
+5. **Fichas e banco nos jogos (22–23/11):** criação do `fichas.js` e integração dos três jogos com o saldo do usuário, além do botão de sair e ajustes de layout. O workflow do deploy também ganhou as permissões necessárias.
+
+
+## 🧪 Testes
+
+Não escrevemos testes unitários próprios. Os testes/verificações foram os **padrões do GitHub Actions com o GitHub Pages**: a cada merge, o workflow roda, valida e publica o site, e se algo quebrar o deploy falha e a gente vê direto na aba *Actions*.
+
+## 👥 Equipe
+
+- **Artur Martins Salvador** — Bonzi Crush, login/banco de dados, `fichas.js` e deploy
+- **Francisco G. Moura** — Dice And Dice, ideia inicial do projeto.
+- **Douglas Pedro** — Triguinho, tela de login e ajustes visuais
+
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+
+# README antigo
+<br/>
+
 # jogo do tigrinho de josivan
 
 <p align="center">
