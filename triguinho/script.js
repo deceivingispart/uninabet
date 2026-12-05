@@ -15,7 +15,7 @@ const DURACAO_BASE_GIRO = 800;
 const ATRASO_POR_COLUNA = 450;
 const ATRASO_POR_LINHA = 100;
 
-const URL_INICIO = "../index.html";
+const URL_INICIO = "../login/login.html";
 
 
 // SÍMBOLOS E GRADE
